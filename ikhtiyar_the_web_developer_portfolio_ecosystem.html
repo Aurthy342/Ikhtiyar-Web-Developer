@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ikhtiyar | The Web Developer</title>
+  <meta name="description" content="Discover Ikhtiyar's web development portfolio, featuring modern website design, responsive development, and digital experiences." />
+  <meta property="og:title" content="Ikhtiyar | The Web Developer" />
+  <meta property="og:description" content="Discover Ikhtiyar's web development portfolio, featuring modern website design, responsive development, and digital experiences." />
+  <meta property="og:type" content="website" />
+
+  <!-- Custom IK Monogram SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808' stroke='%23E63946' stroke-width='3'/%3E%3Cpath d='M18 18h6v28h-6V18zm13 0h6v12l11-12h7.5L43 31.5 56 46h-7.8L37 33.5V46h-6V18z' fill='%23FFFFFF'/%3E%3Ccircle cx='51' cy='19' r='3.5' fill='%23E63946'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            ik: {
+              bg: '#080808',
+              surface: '#111111',
+              elevated: '#161616',
+              red: '#E63946',
+              redHover: '#D62839',
+              text: '#FFFFFF',
+              muted: '#A1A1AA',
+              border: '#252525',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- React 18 & Babel Standalone -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #080808;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .red-glow {
+      box-shadow: 0 0 40px -10px rgba(230, 57, 70, 0.35);
+    }
+    .red-glow-subtle {
+      box-shadow: 0 0 30px -12px rgba(230, 57, 70, 0.22);
+    }
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252525;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #E63946;
+    }
+  </style>
+</head>
+<body class="bg-[#080808] text-white antialiased selection:bg-[#E63946] selection:text-white">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useMemo } = React;
+
+    /* ============================================================================
+       GLOBAL PORTFOLIO CONFIGURATION (Verified Ikhtiyar Contact Details)
+    ============================================================================ */
+    const PORTFOLIO_CONFIG = {
+      brandName: "IKHTIYAR — THE WEB DEVELOPER",
+      ownerName: "Ikhtiyar",
+      contactEmail: "aurthyislam77@gmail.com",
+      whatsappLocal: "01981578877",
+      whatsappDisplay: "+880 1981-578877",
+      whatsappUrl: "https://wa.me/8801981578877",
+      contactEndpoint: "https://formspree.io/f/xyejjkzl"
+    };
+
+    /* ============================================================================
+       ICON SYSTEM (Clean Inline SVGs - Zero external icon failure risk)
+    ============================================================================ */
+    const Icon = ({ name, className = "w-5 h-5" }) => {
+      const icons = {
+        menu: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />,
+        close: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />,
+        arrowRight: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14M12 5l7 7-7 7" />,
+        arrowLeft: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 12H5M12 19l-7-7 7-7" />,
+        external: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" />,
+        code: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 18l6-6-6-6M8 6l-6 6 6 6" />,
+        terminal: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 17l6-6-6-6M12 19h8" /></>,
+        layers: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" /></>,
+        globe: <><circle cx="12" cy="12" r="10" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" /></>,
+        cart: <><circle cx="9" cy="21" r="1" strokeWidth={2} /><circle cx="20" cy="21" r="1" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6" /></>,
+        layout: <><rect x="3" y="3" width="18" height="18" rx="2" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 9h18M9 21V9" /></>,
+        sparkles: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.364-6.364l-2.121 2.121M8.757 15.243l-2.121 2.121m12.728 0l-2.121-2.121M8.757 8.757L6.636 6.636" />,
+        zap: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />,
+        pen: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />,
+        refresh: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />,
+        search: <><circle cx="11" cy="11" r="8" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35" /></>,
+        info: <><circle cx="12" cy="12" r="10" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 16v-4M12 8h.01" /></>,
+        alert: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0zM12 9v4M12 17h.01" /></>,
+        check: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 6L9 17l-5-5" />,
+        plus: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 5v14M5 12h14" />,
+        minus: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14" />,
+        mapPin: <><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /><circle cx="12" cy="10" r="3" strokeWidth={2} /></>,
+        clock: <><circle cx="12" cy="12" r="10" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6l4 2" /></>,
+        phone: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />,
+        message: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />,
+        mail: <><rect x="2" y="4" width="20" height="16" rx="2" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M22 7l-10 6L2 7" /></>,
+        copy: <><rect x="9" y="9" width="13" height="13" rx="2" strokeWidth={2} /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" /></>,
+        shield: <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+        play: <polygon points="5 3 19 12 5 21 5 3" strokeWidth={2} strokeLinejoin="round" />
+      };
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className={className} aria-hidden="true">
+          {icons[name] || null}
+        </svg>
+      );
+    };
+
+    const IKMonogram = ({ size = 34 }) => (
+      <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="2" y="2" width="60" height="60" rx="14" fill="#111111" stroke="#252525" strokeWidth="2.5" />
+        <path d="M18 18H24.5V46H18V18ZM31.5 18H38V30.2L48.8 18H56.5L43.8 31.6L57 46H48.9L38 33.8V46H31.5V18Z" fill="#FFFFFF" />
+        <circle cx="51" cy="18.5" r="3.5" fill="#E63946" />
+      </svg>
+    );
+
+    /* ============================================================================
+       PORTFOLIO DATA (Strict adherence to Ikhtiyar's brand & zero-fabrication rules)
+    ============================================================================ */
+    const SKILLS_LIST = [
+      {
+        name: "HTML5",
+        tag: "Semantic Structure",
+        desc: "Accessible, SEO-friendly document architecture built with clean semantic markup and modern standards."
+      },
+      {
+        name: "CSS3",
+        tag: "Modern Layouts",
+        desc: "Precision styling using Grid, Flexbox, custom properties, fluid typography, and cohesive design systems."
+      },
+      {
+        name: "JavaScript",
+        tag: "Interactive Logic",
+        desc: "Dynamic client-side applications, state management, DOM manipulation, and clean modular architecture."
+      },
+      {
+        name: "Responsive Web Design",
+        tag: "Multi-Device Ready",
+        desc: "Mobile-first interfaces engineered to adapt seamlessly across smartphones, tablets, and wide displays."
+      },
+      {
+        name: "AI-Assisted Development",
+        tag: "Modern Workflow",
+        desc: "Accelerating prototyping, code review, and structured problem-solving with modern AI engineering tools."
+      },
+      {
+        name: "Website Optimization",
+        tag: "Speed & Core Vitals",
+        desc: "Streamlining asset delivery, reducing layout shifts, and structuring lightweight, fast-loading web pages."
+      },
+      {
+        name: "UI/UX Fundamentals",
+        tag: "User-Centered Design",
+        desc: "Clear visual hierarchy, intuitive navigation flows, accessible contrast, and purposeful micro-interactions."
+      },
+      {
+        name: "Content Writing",
+        tag: "Clear Messaging",
+        desc: "Structured, conversion-aware web copy that communicates value clearly without unnecessary fluff."
+      }
+    ];
+
+    const SERVICES_LIST = [
+      {
+        icon: "globe",
+        title: "Business Website Development",
+        desc: "Credible, structured websites tailored for growing companies and local businesses looking to establish trust online."
+      },
+      {
+        icon: "zap",
+        title: "Landing Page Development",
+        desc: "Focused, high-clarity single-page experiences designed to highlight offers, capture enquiries, and guide user action."
+      },
+      {
+        icon: "cart",
+        title: "E-commerce Website Development",
+        desc: "Clean online storefronts featuring intuitive product browsing, category filtering, cart management, and smooth checkout flows."
+      },
+      {
+        icon: "layout",
+        title: "Portfolio Website Development",
+        desc: "Custom personal and creative portfolios built to showcase work, skills, and identity with strong visual authority."
+      },
+      {
+        icon: "refresh",
+        title: "Website Redesign",
+        desc: "Modernizing outdated interfaces into responsive, accessible, and visually cohesive digital experiences."
+      },
+      {
+        icon: "pen",
+        title: "Website Content Writing",
+        desc: "Thoughtful headlines, service descriptions, and clear calls-to-action crafted to align with your brand voice."
+      }
+    ];
+
+    const PORTFOLIO_PROJECTS = [
+      {
+        id: "urban-wear-bd",
+        demoKey: "urbanwear",
+        number: "01",
+        name: "Urban Wear BD",
+        badge: "Portfolio Demonstration Project",
+        category: "E-commerce Clothing Store",
+        shortDesc: "A modern online fashion storefront tailored for a Bangladeshi apparel brand, complete with BDT pricing, category filtering, size selection, cart drawer, and demonstration checkout.",
+        tech: ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS"],
+        accentColor: "#E63946",
+        architecture: {
+          overview: "Urban Wear BD demonstrates a complete client-side e-commerce shopping workflow designed for Bangladeshi fashion retail. It handles real-time search, multi-category filtering, price sorting, size selection, persistent cart calculations in BDT (৳), and validated checkout forms.",
+          features: [
+            "Product catalog with realistic Bangladeshi menswear & womenswear items priced in BDT (৳)",
+            "Instant search bar, category filters (All, Panjabi, T-Shirts, Bottoms, Outerwear, Kurtis), and price sorting",
+            "Interactive Product Quick-View modal with fabric details & S/M/L/XL size selector",
+            "Slide-over Shopping Cart with item quantity controls, subtotal, and Dhaka/Outside-Dhaka delivery fee logic",
+            "Safe Demonstration Checkout flow with full input validation and explicit non-payment notice"
+          ],
+          structure: `urban-wear-bd/
+├── index.html
+├── README.md
+├── .env.example
+└── src/
+    ├── data/products.js
+    ├── components/Navbar.jsx
+    ├── components/ProductCard.jsx
+    ├── components/ProductModal.jsx
+    ├── components/CartDrawer.jsx
+    └── components/CheckoutModal.jsx`,
+          deploymentNote: "Ready for static deployment on Vercel or Netlify. To accept real BDT payments in production, integrate a verified payment gateway backend (such as SSLCommerz or bKash Checkout API) via serverless functions."
+        }
+      },
+      {
+        id: "food-haven-bd",
+        demoKey: "foodhaven",
+        number: "02",
+        name: "Food Haven BD",
+        badge: "Portfolio Demonstration Project",
+        category: "Restaurant Website",
+        shortDesc: "An inviting culinary web experience built for a Bangladeshi restaurant, featuring categorized menus in BDT, visual gallery, branch details, table reservation validation, and WhatsApp enquiry builder.",
+        tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
+        accentColor: "#F59E0B",
+        architecture: {
+          overview: "Food Haven BD showcases hospitality-focused web design tailored for Dhaka dining establishments. It combines rich visual hierarchy, filterable food categories, clear location hours, and practical WhatsApp enquiry workflows.",
+          features: [
+            "Categorized restaurant menu (Kacchi & Biriyani, Kebabs & Grills, Traditional Bhorta & Curry, Drinks & Desserts) with BDT pricing",
+            "Curated food showcase gallery with dish descriptions and spice/serving tags",
+            "Branch location, opening hours, and dining guidelines section",
+            "Validated Table Reservation Enquiry form with honest client-side demonstration handling",
+            "Interactive WhatsApp Enquiry message generator that pre-formats guest reservation details cleanly"
+          ],
+          structure: `food-haven-bd/
+├── index.html
+├── README.md
+├── .env.example
+└── src/
+    ├── data/menuItems.js
+    ├── components/HeroBanner.jsx
+    ├── components/MenuSection.jsx
+    ├── components/FoodGallery.jsx
+    └── components/ReservationForm.jsx`,
+          deploymentNote: "Deployable as a static site on Netlify/Vercel. Connect the reservation form to an email/CRM endpoint or dedicated restaurant WhatsApp Business line before production launch."
+        }
+      },
+      {
+        id: "edupath-academy",
+        demoKey: "edupath",
+        number: "03",
+        name: "EduPath Academy",
+        badge: "Portfolio Demonstration Project",
+        category: "Educational Institution Website",
+        shortDesc: "A structured academic portal designed for a Bangladeshi training and coaching institute, featuring filterable courses, syllabus modals, sample instructor profiles, and admission enquiry validation.",
+        tech: ["HTML5", "CSS3", "JavaScript", "Accessible UI"],
+        accentColor: "#3B82F6",
+        architecture: {
+          overview: "EduPath Academy demonstrates clean information architecture for educational institutions. Prospective students can browse programs, inspect syllabus modules, review sample faculty profiles, and validate admission enquiries.",
+          features: [
+            "Filterable course catalog across Web Development, Spoken English, HSC Science & ICT, and Graphic Design",
+            "Expandable Course Detail modal with duration, batch schedule, fee structure in BDT, and module breakdown",
+            "Clearly labeled fictional sample instructor profiles with academic focus areas",
+            "Admission Enquiry form with real-time validation and clear demonstration status feedback",
+            "Accessible typography and mobile-first navigation"
+          ],
+          structure: `edupath-academy/
+├── index.html
+├── README.md
+├── .env.example
+└── src/
+    ├── data/courses.js
+    ├── data/sampleFaculty.js
+    ├── components/CourseCatalog.jsx
+    ├── components/CourseDetailModal.jsx
+    └── components/AdmissionForm.jsx`,
+          deploymentNote: "Deployable on Vercel, Netlify, or GitHub Pages. Connect the admission form to a backend database or admission CRM endpoint for live student intake."
+        }
+      },
+      {
+        id: "nexora-digital",
+        demoKey: "nexora",
+        number: "04",
+        name: "Nexora Digital",
+        badge: "Portfolio Demonstration Project",
+        category: "Digital Agency Website",
+        shortDesc: "A bold, minimalist agency web presence showcasing digital capabilities, filterable sample case studies, sample creative team profiles, and an interactive project brief builder.",
+        tech: ["HTML5", "CSS3", "JavaScript", "UI/UX Design"],
+        accentColor: "#10B981",
+        architecture: {
+          overview: "Nexora Digital models a modern creative and technology agency site focused on visual clarity, structured service presentation, and conversion-ready project scoping.",
+          features: [
+            "Editorial agency hero with crisp value proposition and smooth section navigation",
+            "Core digital capabilities grid covering Strategy, Web Engineering, Brand Systems, and Growth Optimization",
+            "Filterable Sample Case Studies showcase with clear demonstration labeling",
+            "Sample Agency Team section with role descriptions",
+            "Interactive Project Brief & Contact form with budget/scope selection and input validation"
+          ],
+          structure: `nexora-digital/
+├── index.html
+├── README.md
+├── .env.example
+└── src/
+    ├── data/caseStudies.js
+    ├── components/AgencyHero.jsx
+    ├── components/ServicesMatrix.jsx
+    ├── components/CaseStudyGrid.jsx
+    └── components/ProjectBriefForm.jsx`,
+          deploymentNote: "Ready for static hosting on Vercel or Netlify. Configure form submission webhook or SMTP relay to receive live client project briefs."
+        }
+      },
+      {
+        id: "ikhtiyar-portfolio",
+        demoKey: "portfolio",
+        number: "05",
+        name: "IKHTIYAR Personal Portfolio",
+        badge: "Main Ecosystem Hub",
+        category: "Personal Developer Portfolio",
+        shortDesc: "The flagship personal developer brand website for IKHTIYAR — THE WEB DEVELOPER, unifying dark luxury aesthetics, semantic engineering, live Formspree & WhatsApp contact, and interactive demos.",
+        tech: ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS"],
+        accentColor: "#E63946",
+        architecture: {
+          overview: "This main portfolio website serves as the central hub for Ikhtiyar's web development brand. Built with a custom dark palette (#080808, #111111, #E63946), custom IK SVG monogram, strict accessibility, and an integrated multi-project runtime.",
+          features: [
+            "Custom dark-mode visual system with subtle red glow accents and custom IK SVG monogram & favicon",
+            "Sticky responsive header with mobile drawer and smooth reduced-motion-aware scrolling",
+            "Integrated Live Demo Switcher allowing visitors to launch and test all 4 demonstration projects directly",
+            "Architectural & Source Code inspection modals with transparent documentation",
+            "Live Formspree Contact Form (xyejjkzl) paired with direct Email (aurthyislam77@gmail.com) and WhatsApp (+880 1981-578877) integration"
+          ],
+          structure: `ikhtiyar-portfolio/
+├── index.html
+├── README.md
+├── .env.example
+└── src/
+    ├── App.jsx
+    ├── portfolio/MainPortfolio.jsx
+    └── demos/
+        ├── UrbanWearBD.jsx
+        ├── FoodHavenBD.jsx
+        ├── EduPathAcademy.jsx
+        └── NexoraDigital.jsx`,
+          deploymentNote: "Single-file self-contained architecture ready for instant deployment on Vercel, Netlify, or GitHub Pages with live Formspree email delivery and WhatsApp click-to-chat configured."
+        }
+      }
+    ];
+
+    /* ============================================================================
+       PROJECT 01: URBAN WEAR BD (Full Interactive Bangladeshi E-Commerce Store)
+    ============================================================================ */
+    const URBAN_PRODUCTS = [
+      {
+        id: "uw-1",
+        name: "Dhakaiya Heritage Cotton Panjabi",
+        category: "Panjabi",
+        price: 2450,
+        badge: "Bestseller",
+        fabric: "100% Combed Egyptian Cotton",
+        color: "Midnight Charcoal",
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Tailored slim-fit festive Panjabi crafted from breathable combed cotton with subtle minimalist placket detailing, ideal for Eid and evening gatherings in Dhaka.",
+        artBg: "from-zinc-800 to-neutral-950",
+        artAccent: "#E63946"
+      },
+      {
+        id: "uw-2",
+        name: "Dhaka Street Heavyweight Oversized Tee",
+        category: "T-Shirts",
+        price: 950,
+        badge: "New Drop",
+        fabric: "240 GSM French Terry Cotton",
+        color: "Obsidian Black",
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Drop-shoulder streetwear t-shirt engineered with dense 240 GSM cotton for structured drape and all-day comfort in humid weather.",
+        artBg: "from-neutral-800 to-stone-950",
+        artAccent: "#F97316"
+      },
+      {
+        id: "uw-3",
+        name: "Tactical Utility 6-Pocket Cargo Pants",
+        category: "Bottoms",
+        price: 1850,
+        badge: "Trending",
+        fabric: "Stretch Cotton Twill",
+        color: "Olive Slate",
+        sizes: ["M", "L", "XL"],
+        desc: "Tapered modern cargo trousers with reinforced gusset pockets, elasticated ankle cuffs, and durable metal hardware.",
+        artBg: "from-emerald-950 to-neutral-950",
+        artAccent: "#10B981"
+      },
+      {
+        id: "uw-4",
+        name: "Minimalist Indigo Raw Denim Jacket",
+        category: "Outerwear",
+        price: 3200,
+        badge: "Limited",
+        fabric: "12oz Rigid Selvedge-Style Denim",
+        color: "Deep Indigo",
+        sizes: ["M", "L", "XL"],
+        desc: "Structured trucker jacket featuring matte gunmetal buttons, twin chest flap pockets, and clean contrast stitching.",
+        artBg: "from-slate-800 to-zinc-950",
+        artAccent: "#3B82F6"
+      },
+      {
+        id: "uw-5",
+        name: "Artisan Block-Print Linen Kurti",
+        category: "Kurtis",
+        price: 1650,
+        badge: "Featured",
+        fabric: "Handloom Cotton-Linen Blend",
+        color: "Crimson & Sand",
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Contemporary A-line kurti combining traditional Bangladeshi geometric motifs with lightweight breathable linen weave.",
+        artBg: "from-rose-950 to-neutral-950",
+        artAccent: "#FB7185"
+      },
+      {
+        id: "uw-6",
+        name: "Executive Piqué Knit Polo Shirt",
+        category: "T-Shirts",
+        price: 1290,
+        badge: "Essential",
+        fabric: "210 GSM Honeycomb Piqué",
+        color: "Ivory Cream",
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Smart-casual collar polo designed to hold its crisp collar shape from morning office hours to evening meetups.",
+        artBg: "from-amber-950 to-neutral-950",
+        artAccent: "#FBBF24"
+      }
+    ];
+
+    const UrbanWearApp = () => {
+      const [selectedCategory, setSelectedCategory] = useState("All");
+      const [searchQuery, setSearchQuery] = useState("");
+      const [sortBy, setSortBy] = useState("featured");
+      const [activeProduct, setActiveProduct] = useState(null);
+      const [selectedSize, setSelectedSize] = useState("M");
+      const [cart, setCart] = useState([
+        { ...URBAN_PRODUCTS[0], size: "L", qty: 1 }
+      ]);
+      const [cartOpen, setCartOpen] = useState(false);
+      const [checkoutOpen, setCheckoutOpen] = useState(false);
+      const [deliveryZone, setDeliveryZone] = useState("dhaka");
+      const [toastMsg, setToastMsg] = useState("");
+
+      const [customer, setCustomer] = useState({ name: "", phone: "", address: "", notes: "" });
+      const [checkoutError, setCheckoutError] = useState("");
+      const [demoOrderReceipt, setDemoOrderReceipt] = useState(null);
+
+      const categories = ["All", "Panjabi", "T-Shirts", "Bottoms", "Outerwear", "Kurtis"];
+
+      const filteredProducts = useMemo(() => {
+        return URBAN_PRODUCTS
+          .filter(p => selectedCategory === "All" || p.category === selectedCategory)
+          .filter(p =>
+            p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+            p.fabric.toLowerCase().includes(searchQuery.toLowerCase())
+          )
+          .sort((a, b) => {
+            if (sortBy === "price-asc") return a.price - b.price;
+            if (sortBy === "price-desc") return b.price - a.price;
+            return 0;
+          });
+      }, [selectedCategory, searchQuery, sortBy]);
+
+      const triggerToast = (msg) => {
+        setToastMsg(msg);
+        setTimeout(() => setToastMsg(""), 2600);
+      };
+
+      const addToCart = (product, size = "M") => {
+        setCart(prev => {
+          const existingIndex = prev.findIndex(item => item.id === product.id && item.size === size);
+          if (existingIndex > -1) {
+            const updated = [...prev];
+            updated[existingIndex].qty += 1;
+            return updated;
+          }
+          return [...prev, { ...product, size, qty: 1 }];
+        });
+        triggerToast(`Added "${product.name}" (${size}) to cart`);
+      };
+
+      const updateQty = (id, size, delta) => {
+        setCart(prev => prev
+          .map(item => (item.id === id && item.size === size ? { ...item, qty: item.qty + delta } : item))
+          .filter(item => item.qty > 0)
+        );
+      };
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const deliveryCharge = cart.length === 0 ? 0 : deliveryZone === "dhaka" ? 70 : 130;
+      const grandTotal = subtotal + deliveryCharge;
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+
+      const handleDemoCheckoutSubmit = (e) => {
+        e.preventDefault();
+        setCheckoutError("");
+        if (!customer.name.trim() || customer.name.trim().length < 2) {
+          setCheckoutError("Please enter a valid customer full name.");
+          return;
+        }
+        if (!/^(\+88)?01[3-9]\d{8}$/.test(customer.phone.replace(/\s+/g, ""))) {
+          setCheckoutError("Please enter a valid Bangladeshi mobile number (e.g., 017XXXXXXXX).");
+          return;
+        }
+        if (!customer.address.trim() || customer.address.trim().length < 8) {
+          setCheckoutError("Please provide a complete delivery address.");
+          return;
+        }
+        setDemoOrderReceipt({
+          ref: "DEMO-UW-" + Math.floor(100000 + Math.random() * 900000),
+          customer: { ...customer },
+          items: [...cart],
+          subtotal,
+          deliveryCharge,
+          grandTotal,
+          zone: deliveryZone === "dhaka" ? "Inside Dhaka (৳70)" : "Outside Dhaka (৳130)"
+        });
+      };
+
+      return (
+        <div className="min-h-screen bg-[#0B0B0D] text-white font-sans">
+          <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-center text-xs text-amber-300">
+            <strong>Portfolio Demonstration Project:</strong> Urban Wear BD is a functional storefront showcase with sample Bangladeshi apparel & BDT (৳) pricing. No real financial transactions are processed.
+          </div>
+
+          <header className="sticky top-12 z-30 bg-[#0B0B0D]/95 backdrop-blur-md border-b border-zinc-800">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#E63946] flex items-center justify-center font-extrabold text-white tracking-tighter">UW</div>
+                <div>
+                  <span className="font-extrabold tracking-tight text-lg block leading-none">URBAN WEAR <span className="text-[#E63946]">BD</span></span>
+                  <span className="text-[10px] uppercase tracking-widest text-zinc-400">Dhaka Contemporary Apparel</span>
+                </div>
+              </div>
+
+              <div className="hidden md:flex items-center flex-1 max-w-md mx-4">
+                <div className="relative w-full">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400">
+                    <Icon name="search" className="w-4 h-4" />
+                  </span>
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search Panjabi, Oversized Tee, Cargo..."
+                    aria-label="Search apparel products"
+                    className="w-full bg-zinc-900 border border-zinc-800 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#E63946]"
+                  />
+                </div>
+              </div>
+
+              <button
+                onClick={() => setCartOpen(true)}
+                className="relative flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-4 py-2 rounded-lg text-sm font-semibold transition"
+                aria-label="Open shopping cart"
+              >
+                <Icon name="cart" className="w-4 h-4 text-[#E63946]" />
+                <span>Cart</span>
+                <span className="bg-[#E63946] text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                  {totalItems}
+                </span>
+              </button>
+            </div>
+          </header>
+
+          {toastMsg && (
+            <div role="status" className="fixed bottom-5 right-5 z-50 bg-zinc-900 border border-[#E63946] text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm">
+              <Icon name="check" className="w-4 h-4 text-[#E63946]" />
+              <span>{toastMsg}</span>
+            </div>
+          )}
+
+          <section className="relative border-b border-zinc-800 bg-gradient-to-br from-zinc-900 via-[#0B0B0D] to-zinc-950">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-7 space-y-5">
+                <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-[#E63946]/15 text-[#E63946] border border-[#E63946]/30">
+                  Season Collection • Bangladesh
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                  Crafted for the Streets & Culture of <span className="text-[#E63946]">Dhaka.</span>
+                </h1>
+                <p className="text-zinc-400 text-base sm:text-lg max-w-xl">
+                  From breathable festive Panjabis to heavyweight 240 GSM street silhouettes. Designed for comfort, durability, and clean modern styling.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a href="#uw-catalog" className="bg-[#E63946] hover:bg-[#D62839] text-white font-semibold px-6 py-3 rounded-lg transition">
+                    Browse Collection
+                  </a>
+                  <button
+                    onClick={() => { setSelectedCategory("Panjabi"); document.getElementById("uw-catalog")?.scrollIntoView({ behavior: "smooth" }); }}
+                    className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-6 py-3 rounded-lg transition"
+                  >
+                    Festive Panjabis
+                  </button>
+                </div>
+              </div>
+              <div className="md:col-span-5 grid grid-cols-2 gap-3">
+                <div className="bg-zinc-900/90 border border-zinc-800 p-5 rounded-2xl">
+                  <div className="text-xs font-mono text-zinc-400">DHAKA DELIVERY</div>
+                  <div className="text-xl font-bold mt-1">৳70 Flat</div>
+                  <p className="text-xs text-zinc-500 mt-1">24–48h Express Courier</p>
+                </div>
+                <div className="bg-zinc-900/90 border border-zinc-800 p-5 rounded-2xl">
+                  <div className="text-xs font-mono text-zinc-400">NATIONWIDE</div>
+                  <div className="text-xl font-bold mt-1">৳130 Flat</div>
+                  <p className="text-xs text-zinc-500 mt-1">64 Districts Coverage</p>
+                </div>
+                <div className="col-span-2 bg-zinc-900/90 border border-zinc-800 p-5 rounded-2xl flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-mono text-[#E63946]">FABRIC STANDARD</div>
+                    <div className="text-base font-bold mt-0.5">Combed Cotton & Heavy French Terry</div>
+                  </div>
+                  <Icon name="shield" className="w-7 h-7 text-zinc-500" />
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <main id="uw-catalog" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div className="md:hidden mb-4">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search products..."
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-2.5 text-sm text-white"
+              />
+            </div>
+
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+              <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product Categories">
+                {categories.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setSelectedCategory(cat)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
+                      selectedCategory === cat
+                        ? "bg-[#E63946] text-white"
+                        : "bg-zinc-900 text-zinc-300 hover:bg-zinc-800 border border-zinc-800"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label htmlFor="uw-sort" className="text-xs text-zinc-400">Sort:</label>
+                <select
+                  id="uw-sort"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#E63946]"
+                >
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High (৳)</option>
+                  <option value="price-desc">Price: High to Low (৳)</option>
+                </select>
+              </div>
+            </div>
+
+            {filteredProducts.length === 0 ? (
+              <div className="text-center py-16 bg-zinc-900/50 border border-zinc-800 rounded-2xl">
+                <p className="text-zinc-300 font-semibold">No apparel items match your filter.</p>
+                <button
+                  onClick={() => { setSelectedCategory("All"); setSearchQuery(""); }}
+                  className="mt-4 text-sm text-[#E63946] hover:underline"
+                >
+                  Reset Filters
+                </button>
+              </div>
+            ) : (
+              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredProducts.map(product => (
+                  <article key={product.id} className="bg-zinc-900/80 border border-zinc-800 hover:border-zinc-700 rounded-2xl overflow-hidden flex flex-col transition group">
+                    <div className={`relative h-52 bg-gradient-to-br ${product.artBg} p-6 flex flex-col justify-between border-b border-zinc-800`}>
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono uppercase px-2.5 py-1 rounded bg-black/50 text-zinc-200 border border-white/10">
+                          {product.category}
+                        </span>
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#E63946] text-white">
+                          {product.badge}
+                        </span>
+                      </div>
+                      <div className="my-auto flex items-center justify-center">
+                        <svg className="w-24 h-24 opacity-85 group-hover:scale-105 transition-transform" viewBox="0 0 100 100" fill="none">
+                          <path d="M28 22L40 16H60L72 22L86 38L74 48L66 38V82H34V38L26 48L14 38L28 22Z" stroke={product.artAccent} strokeWidth="3" fill="rgba(255,255,255,0.03)" />
+                          <path d="M42 16C42 21 58 21 58 16" stroke="#FFFFFF" strokeWidth="2.5" />
+                        </svg>
+                      </div>
+                      <div className="text-xs text-zinc-400 font-mono">{product.fabric}</div>
+                    </div>
+
+                    <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <h2 className="font-bold text-lg text-white leading-snug">{product.name}</h2>
+                          <span className="font-mono font-bold text-lg text-[#E63946] shrink-0">
+                            ৳{product.price.toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="text-sm text-zinc-400 mt-2 line-clamp-2">{product.desc}</p>
+                      </div>
+
+                      <div className="pt-2 flex items-center gap-2">
+                        <button
+                          onClick={() => { setActiveProduct(product); setSelectedSize(product.sizes[0]); }}
+                          className="flex-1 bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold py-2.5 px-3 rounded-lg transition"
+                        >
+                          Quick View
+                        </button>
+                        <button
+                          onClick={() => addToCart(product, "L")}
+                          className="flex-1 bg-[#E63946] hover:bg-[#D62839] text-white text-sm font-semibold py-2.5 px-3 rounded-lg transition"
+                        >
+                          Add to Cart
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </main>
+
+          <footer className="border-t border-zinc-800 bg-zinc-950 py-10 px-4 sm:px-6 lg:px-8 mt-12">
+            <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-400">
+              <div>
+                <span className="font-bold text-white">URBAN WEAR BD</span> • Banani, Dhaka, Bangladesh (Sample Storefront)
+              </div>
+              <div className="text-xs text-zinc-500">
+                Built by <span className="text-white font-semibold">Ikhtiyar</span> as Portfolio Demonstration Project 01.
+              </div>
+            </div>
+          </footer>
+
+          {activeProduct && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+              <div className="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 space-y-5 relative">
+                <button
+                  onClick={() => setActiveProduct(null)}
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300"
+                  aria-label="Close product details"
+                >
+                  <Icon name="close" className="w-5 h-5" />
+                </button>
+                <span className="text-xs font-mono uppercase text-[#E63946]">{activeProduct.category} • {activeProduct.color}</span>
+                <h3 className="text-2xl font-bold">{activeProduct.name}</h3>
+                <div className="text-2xl font-mono font-extrabold text-white">৳{activeProduct.price.toLocaleString()}</div>
+                <p className="text-sm text-zinc-300 leading-relaxed">{activeProduct.desc}</p>
+                <div className="text-xs text-zinc-400 bg-zinc-950 p-3 rounded-lg border border-zinc-800">
+                  <strong>Material Specification:</strong> {activeProduct.fabric}
+                </div>
+                <div>
+                  <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">Select Size</div>
+                  <div className="flex gap-2">
+                    {activeProduct.sizes.map(sz => (
+                      <button
+                        key={sz}
+                        onClick={() => setSelectedSize(sz)}
+                        className={`w-11 h-11 rounded-lg font-bold text-sm border transition ${
+                          selectedSize === sz
+                            ? "bg-[#E63946] border-[#E63946] text-white"
+                            : "bg-zinc-950 border-zinc-700 text-zinc-300 hover:border-zinc-500"
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  onClick={() => { addToCart(activeProduct, selectedSize); setActiveProduct(null); }}
+                  className="w-full bg-[#E63946] hover:bg-[#D62839] text-white font-bold py-3 rounded-xl transition"
+                >
+                  Add Size {selectedSize} to Cart — ৳{activeProduct.price.toLocaleString()}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {cartOpen && (
+            <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" role="dialog" aria-modal="true">
+              <div className="bg-zinc-900 border-l border-zinc-800 w-full max-w-md h-full flex flex-col justify-between p-6">
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
+                  <h3 className="text-lg font-bold">Shopping Cart ({totalItems})</h3>
+                  <button onClick={() => setCartOpen(false)} className="p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700" aria-label="Close cart">
+                    <Icon name="close" className="w-5 h-5" />
+                  </button>
+                </div>
+
+                <div className="flex-1 overflow-y-auto py-4 space-y-4">
+                  {cart.length === 0 ? (
+                    <div className="text-center py-12 text-zinc-400">
+                      Your shopping bag is currently empty.
+                    </div>
+                  ) : (
+                    cart.map(item => (
+                      <div key={`${item.id}-${item.size}`} className="bg-zinc-950 border border-zinc-800 p-4 rounded-xl flex items-center justify-between gap-3">
+                        <div>
+                          <div className="font-semibold text-sm">{item.name}</div>
+                          <div className="text-xs text-zinc-400 mt-0.5">Size: {item.size} • ৳{item.price.toLocaleString()} each</div>
+                          <div className="text-sm font-mono font-bold text-[#E63946] mt-1">
+                            ৳{(item.price * item.qty).toLocaleString()}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <button onClick={() => updateQty(item.id, item.size, -1)} className="w-7 h-7 rounded bg-zinc-800 flex items-center justify-center" aria-label="Decrease quantity">
+                            <Icon name="minus" className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="text-sm font-bold w-5 text-center">{item.qty}</span>
+                          <button onClick={() => updateQty(item.id, item.size, 1)} className="w-7 h-7 rounded bg-zinc-800 flex items-center justify-center" aria-label="Increase quantity">
+                            <Icon name="plus" className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {cart.length > 0 && (
+                  <div className="border-t border-zinc-800 pt-4 space-y-4">
+                    <div>
+                      <label className="text-xs text-zinc-400 block mb-1.5">Delivery Region</label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <button
+                          onClick={() => setDeliveryZone("dhaka")}
+                          className={`py-2 px-3 rounded-lg text-xs font-semibold border ${deliveryZone === "dhaka" ? "border-[#E63946] bg-[#E63946]/15 text-white" : "border-zinc-800 bg-zinc-950 text-zinc-400"}`}
+                        >
+                          Inside Dhaka (৳70)
+                        </button>
+                        <button
+                          onClick={() => setDeliveryZone("outside")}
+                          className={`py-2 px-3 rounded-lg text-xs font-semibold border ${deliveryZone === "outside" ? "border-[#E63946] bg-[#E63946]/15 text-white" : "border-zinc-800 bg-zinc-950 text-zinc-400"}`}
+                        >
+                          Outside Dhaka (৳130)
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1 text-sm">
+                      <div className="flex justify-between text-zinc-400">
+                        <span>Subtotal</span>
+                        <span className="font-mono">৳{subtotal.toLocaleString()}</span>
+                      </div>
+                      <div className="flex justify-between text-zinc-400">
+                        <span>Delivery</span>
+                        <span className="font-mono">৳{deliveryCharge}</span>
+                      </div>
+                      <div className="flex justify-between font-bold text-base pt-2 border-t border-zinc-800">
+                        <span>Total Payable</span>
+                        <span className="font-mono text-[#E63946]">৳{grandTotal.toLocaleString()}</span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => { setCartOpen(false); setCheckoutOpen(true); setDemoOrderReceipt(null); }}
+                      className="w-full bg-[#E63946] hover:bg-[#D62839] text-white font-bold py-3 rounded-xl transition"
+                    >
+                      Proceed to Demo Checkout
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {checkoutOpen && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true">
+              <div className="bg-zinc-900 border border-zinc-700 rounded-2xl max-w-lg w-full p-6 space-y-5 relative my-8">
+                <button
+                  onClick={() => setCheckoutOpen(false)}
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-zinc-800 hover:bg-zinc-700"
+                  aria-label="Close checkout"
+                >
+                  <Icon name="close" className="w-5 h-5" />
+                </button>
+
+                <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-200">
+                  <strong>Safe Demonstration Checkout:</strong> No payment gateway is connected. Submitting generates a client-side order preview only—no real charge or dispatch occurs.
+                </div>
+
+                {!demoOrderReceipt ? (
+                  <form onSubmit={handleDemoCheckoutSubmit} className="space-y-4">
+                    <h3 className="text-xl font-bold">Customer Delivery Details</h3>
+
+                    {checkoutError && (
+                      <div className="bg-red-500/15 border border-red-500/40 text-red-200 text-xs p-3 rounded-lg">
+                        {checkoutError}
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="block text-xs text-zinc-400 mb-1">Full Name *</label>
+                      <input
+                        type="text"
+                        value={customer.name}
+                        onChange={e => setCustomer({ ...customer, name: e.target.value })}
+                        placeholder="e.g., Tanvir Ahmed"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-zinc-400 mb-1">Bangladeshi Mobile Number *</label>
+                      <input
+                        type="tel"
+                        value={customer.phone}
+                        onChange={e => setCustomer({ ...customer, phone: e.target.value })}
+                        placeholder="e.g., 01712345678"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs text-zinc-400 mb-1">Full Delivery Address *</label>
+                      <textarea
+                        rows={2}
+                        value={customer.address}
+                        onChange={e => setCustomer({ ...customer, address: e.target.value })}
+                        placeholder="House, Road, Block, Area, District"
+                        className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                      />
+                    </div>
+
+                    <div className="bg-zinc-950 border border-zinc-800 p-3.5 rounded-xl flex items-center justify-between text-sm">
+                      <span className="text-zinc-400">Demo Order Total ({totalItems} items)</span>
+                      <span className="font-mono font-bold text-[#E63946] text-base">৳{grandTotal.toLocaleString()}</span>
+                    </div>
+
+                    <button type="submit" className="w-full bg-[#E63946] hover:bg-[#D62839] text-white font-bold py-3 rounded-xl transition">
+                      Generate Demonstration Order Preview
+                    </button>
+                  </form>
+                ) : (
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 text-emerald-400 font-bold text-lg">
+                      <Icon name="check" className="w-5 h-5" />
+                      <span>Demo Order Summary Generated</span>
+                    </div>
+                    <p className="text-xs text-zinc-400">
+                      Reference: <span className="font-mono text-white">{demoOrderReceipt.ref}</span> • Validated locally for demonstration purposes only.
+                    </p>
+                    <div className="bg-zinc-950 border border-zinc-800 rounded-xl p-4 space-y-2 text-xs">
+                      <div><strong>Recipient:</strong> {demoOrderReceipt.customer.name} ({demoOrderReceipt.customer.phone})</div>
+                      <div><strong>Address:</strong> {demoOrderReceipt.customer.address}</div>
+                      <div><strong>Shipping:</strong> {demoOrderReceipt.zone}</div>
+                      <div className="border-t border-zinc-800 pt-2 mt-2 space-y-1">
+                        {demoOrderReceipt.items.map(it => (
+                          <div key={`${it.id}-${it.size}`} className="flex justify-between">
+                            <span>{it.name} ({it.size}) × {it.qty}</span>
+                            <span className="font-mono">৳{(it.price * it.qty).toLocaleString()}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="border-t border-zinc-800 pt-2 flex justify-between font-bold text-sm text-[#E63946]">
+                        <span>Simulated Total</span>
+                        <span className="font-mono">৳{demoOrderReceipt.grandTotal.toLocaleString()}</span>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => { setCheckoutOpen(false); setDemoOrderReceipt(null); }}
+                      className="w-full bg-zinc-800 hover:bg-zinc-700 text-white font-semibold py-2.5 rounded-xl"
+                    >
+                      Return to Storefront
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ============================================================================
+       PROJECT 02: FOOD HAVEN BD (Full Interactive Bangladeshi Restaurant Website)
+    ============================================================================ */
+    const RESTAURANT_MENU = [
+      { id: "fh-1", name: "Old Dhaka Royal Kacchi Biriyani", category: "Kacchi & Biriyani", price: 480, tag: "Signature", desc: "Aromatic chinigura rice slow-cooked in sealed handi with marinated mutton, saffron milk, aloo, and boiled egg." },
+      { id: "fh-2", name: "Smoky Beef Tehari Platter", category: "Kacchi & Biriyani", price: 340, tag: "Popular", desc: "Tender mustard-oil spiced beef cubes folded into fragrant kalijira rice, served with green chili & borhani shot." },
+      { id: "fh-3", name: "Charcoal Mutton Seekh Kebab", category: "Kebabs & Grills", price: 390, tag: "Chef Special", desc: "Minced mutton skewered with roasted cumin, fresh coriander, and ginger, grilled over live charcoal." },
+      { id: "fh-4", name: "Tandoori Chicken Reshmi Masala", category: "Kebabs & Grills", price: 360, tag: "Mild & Creamy", desc: "Yogurt and cashew marinated chicken supreme roasted in clay tandoor, served with mint chutney." },
+      { id: "fh-5", name: "Traditional Bhorta & Rupchanda Platter", category: "Traditional Bhorta & Curry", price: 520, tag: "Heritage", desc: "Crispy fried Rupchanda fish accompanied by Aloo, Begun, Chingri, and Shutki bhorta with steamed rice." },
+      { id: "fh-6", name: "Mezbani Slow-Braised Beef Curry", category: "Traditional Bhorta & Curry", price: 450, tag: "Spicy", desc: "Chittagong-inspired rich dark spice beef curry cooked with roasted whole spices." },
+      { id: "fh-7", name: "Spiced Mint Borhani Pitcher", category: "Drinks & Desserts", price: 220, tag: "Refreshing", desc: "Chilled spiced yogurt drink blended with fresh mint, green chili, and roasted cumin." },
+      { id: "fh-8", name: "Saffron Shahi Firni Clay Bowl", category: "Drinks & Desserts", price: 160, tag: "Sweet", desc: "Slow-simmered ground rice pudding topped with pistachios, almonds, and rosewater." }
+    ];
+
+    const FoodHavenApp = () => {
+      const [menuCat, setMenuCat] = useState("All");
+      const [resForm, setResForm] = useState({ name: "", phone: "", date: "", time: "20:00", guests: "4", notes: "" });
+      const [resError, setResError] = useState("");
+      const [resPreview, setResPreview] = useState(null);
+
+      const categories = ["All", "Kacchi & Biriyani", "Kebabs & Grills", "Traditional Bhorta & Curry", "Drinks & Desserts"];
+      const visibleMenu = menuCat === "All" ? RESTAURANT_MENU : RESTAURANT_MENU.filter(m => m.category === menuCat);
+
+      const handleReservationSubmit = (e) => {
+        e.preventDefault();
+        setResError("");
+        if (!resForm.name.trim()) {
+          setResError("Please enter the guest's name.");
+          return;
+        }
+        if (!/^(\+88)?01[3-9]\d{8}$/.test(resForm.phone.replace(/\s+/g, ""))) {
+          setResError("Please enter a valid Bangladeshi phone number (e.g., 018XXXXXXXX).");
+          return;
+        }
+        if (!resForm.date) {
+          setResError("Please select a preferred reservation date.");
+          return;
+        }
+        setResPreview({ ...resForm });
+      };
+
+      const whatsappMessage = encodeURIComponent(
+        `Hello Food Haven BD (Demo Enquiry via Ikhtiyar's Portfolio)! I would like to enquire about a table reservation:\n• Name: ${resForm.name || "[Guest Name]"}\n• Date: ${resForm.date || "[Select Date]"}\n• Time: ${resForm.time}\n• Guests: ${resForm.guests} Persons\n• Notes: ${resForm.notes || "None"}`
+      );
+
+      return (
+        <div className="min-h-screen bg-[#0D0B09] text-stone-100 font-sans">
+          <div className="bg-amber-500/10 border-b border-amber-500/20 px-4 py-2 text-center text-xs text-amber-200">
+            <strong>Portfolio Demonstration Project:</strong> Food Haven BD is a sample restaurant website built by Ikhtiyar. Reservations and WhatsApp links demonstrate interactive client-side formatting.
+          </div>
+
+          <header className="sticky top-12 z-30 bg-[#0D0B09]/95 backdrop-blur-md border-b border-stone-800">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="w-8 h-8 rounded-full bg-amber-500 text-stone-950 font-extrabold flex items-center justify-center text-sm">FH</span>
+                <span className="font-extrabold tracking-tight text-lg">FOOD HAVEN <span className="text-amber-500">BD</span></span>
+              </div>
+              <nav className="hidden sm:flex items-center gap-6 text-sm text-stone-300">
+                <a href="#fh-menu" className="hover:text-amber-400 transition">Menu</a>
+                <a href="#fh-gallery" className="hover:text-amber-400 transition">Gallery</a>
+                <a href="#fh-location" className="hover:text-amber-400 transition">Location</a>
+                <a href="#fh-reserve" className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-4 py-2 rounded-lg transition">Book Table</a>
+              </nav>
+            </div>
+          </header>
+
+          <section className="py-16 md:py-24 px-4 sm:px-6 border-b border-stone-800 bg-gradient-to-b from-amber-950/20 to-[#0D0B09]">
+            <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-10 items-center">
+              <div className="md:col-span-7 space-y-5">
+                <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                  Authentic Bangladeshi & Mughlai Dining • Dhanmondi, Dhaka
+                </span>
+                <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                  Heritage Flavors Slow-Cooked to <span className="text-amber-500">Perfection.</span>
+                </h1>
+                <p className="text-stone-400 text-base sm:text-lg max-w-xl">
+                  Experience Old Dhaka Kacchi recipes, charcoal-seared kebabs, and homestyle bhorta platters crafted fresh daily with aromatic spices.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a href="#fh-menu" className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-3 rounded-lg transition">
+                    Explore Menu
+                  </a>
+                  <a href="#fh-reserve" className="bg-stone-900 hover:bg-stone-800 border border-stone-700 text-white font-semibold px-6 py-3 rounded-lg transition">
+                    Reserve a Table
+                  </a>
+                </div>
+              </div>
+
+              <div className="md:col-span-5 bg-stone-900/90 border border-stone-800 rounded-2xl p-6 space-y-4">
+                <div className="text-xs font-mono text-amber-400 uppercase">Today's House Highlights</div>
+                <div className="space-y-3">
+                  {RESTAURANT_MENU.slice(0, 3).map(item => (
+                    <div key={item.id} className="flex items-center justify-between border-b border-stone-800 pb-2.5 last:border-none last:pb-0">
+                      <div>
+                        <div className="font-semibold text-sm">{item.name}</div>
+                        <div className="text-xs text-stone-400">{item.category}</div>
+                      </div>
+                      <span className="font-mono font-bold text-amber-400">৳{item.price}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="fh-menu" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <h2 className="text-3xl font-extrabold">Our Culinary Menu</h2>
+              <p className="text-stone-400 text-sm mt-2">All prices are listed in Bangladeshi Taka (BDT). Prepared fresh upon order.</p>
+            </div>
+
+            <div className="flex flex-wrap justify-center gap-2 mb-8">
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setMenuCat(cat)}
+                  className={`px-4 py-2 rounded-lg text-sm font-semibold transition ${
+                    menuCat === cat ? "bg-amber-500 text-stone-950" : "bg-stone-900 text-stone-300 border border-stone-800 hover:bg-stone-800"
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-5">
+              {visibleMenu.map(item => (
+                <div key={item.id} className="bg-stone-900/70 border border-stone-800 rounded-xl p-5 flex justify-between gap-4 hover:border-amber-500/40 transition">
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="font-bold text-base text-white">{item.name}</h3>
+                      <span className="text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-medium">{item.tag}</span>
+                    </div>
+                    <p className="text-sm text-stone-400 mt-1.5">{item.desc}</p>
+                  </div>
+                  <div className="font-mono font-extrabold text-lg text-amber-400 shrink-0">
+                    ৳{item.price}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="fh-gallery" className="bg-stone-950 border-y border-stone-800 py-14 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <h2 className="text-2xl font-extrabold mb-6">Signature Platter Showcase</h2>
+              <div className="grid sm:grid-cols-3 gap-5">
+                {[
+                  { title: "Handi Kacchi Feast", sub: "Sealed dum cooking with saffron aroma", bg: "from-amber-900/40 to-stone-900" },
+                  { title: "Live Charcoal Grill", sub: "Smoky seekh & tandoori platters", bg: "from-orange-900/40 to-stone-900" },
+                  { title: "Deshi Bhorta & Fish", sub: "Traditional mustard-spiced comfort", bg: "from-emerald-900/40 to-stone-900" }
+                ].map((card, i) => (
+                  <div key={i} className={`rounded-2xl border border-stone-800 bg-gradient-to-br ${card.bg} p-6 h-48 flex flex-col justify-between`}>
+                    <span className="text-xs font-mono text-amber-400">0{i + 1} / GALLERY</span>
+                    <div>
+                      <h3 className="font-bold text-lg">{card.title}</h3>
+                      <p className="text-xs text-stone-300 mt-1">{card.sub}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="fh-reserve" className="max-w-6xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-12 gap-8">
+            <div id="fh-location" className="lg:col-span-5 bg-stone-900 border border-stone-800 rounded-2xl p-6 space-y-5">
+              <h3 className="text-xl font-bold">Visit Food Haven BD</h3>
+              <div className="space-y-3 text-sm text-stone-300">
+                <div className="flex items-start gap-3">
+                  <Icon name="mapPin" className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-white">Dhanmondi Flagship (Sample Address)</strong>
+                    House 24, Road 7A, Dhanmondi, Dhaka 1209, Bangladesh
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Icon name="clock" className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-white">Opening Hours</strong>
+                    Daily: 12:00 PM – 11:30 PM (Friday Lunch Break: 1:00 PM – 2:15 PM)
+                  </div>
+                </div>
+                <div className="flex items-start gap-3">
+                  <Icon name="phone" className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block text-white">Demo WhatsApp Integration</strong>
+                    {PORTFOLIO_CONFIG.whatsappDisplay}
+                  </div>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-stone-800">
+                <p className="text-xs text-stone-400 mb-3">
+                  Test the live WhatsApp booking enquiry integration with your reservation details pre-formatted:
+                </p>
+                <a
+                  href={`${PORTFOLIO_CONFIG.whatsappUrl}?text=${whatsappMessage}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-4 rounded-xl text-sm transition"
+                >
+                  <span>Send WhatsApp Booking Enquiry</span>
+                  <Icon name="external" className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 bg-stone-900 border border-stone-800 rounded-2xl p-6">
+              <h3 className="text-xl font-bold mb-1">Table Reservation Enquiry</h3>
+              <p className="text-xs text-stone-400 mb-4">Validates guest details and generates a reservation enquiry summary.</p>
+
+              {resError && (
+                <div className="mb-4 bg-red-500/15 border border-red-500/40 text-red-200 text-xs p-3 rounded-lg">
+                  {resError}
+                </div>
+              )}
+
+              <form onSubmit={handleReservationSubmit} className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs text-stone-400 mb-1">Guest Full Name *</label>
+                  <input
+                    type="text"
+                    value={resForm.name}
+                    onChange={e => setResForm({ ...resForm, name: e.target.value })}
+                    placeholder="e.g., Nusrat Jahan"
+                    className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-stone-400 mb-1">Mobile Number *</label>
+                  <input
+                    type="tel"
+                    value={resForm.phone}
+                    onChange={e => setResForm({ ...resForm, phone: e.target.value })}
+                    placeholder="e.g., 01812345678"
+                    className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-stone-400 mb-1">Preferred Date *</label>
+                  <input
+                    type="date"
+                    value={resForm.date}
+                    onChange={e => setResForm({ ...resForm, date: e.target.value })}
+                    className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs text-stone-400 mb-1">Time</label>
+                    <input
+                      type="time"
+                      value={resForm.time}
+                      onChange={e => setResForm({ ...resForm, time: e.target.value })}
+                      className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-stone-400 mb-1">Guests</label>
+                    <select
+                      value={resForm.guests}
+                      onChange={e => setResForm({ ...resForm, guests: e.target.value })}
+                      className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                    >
+                      <option value="2">2 Guests</option>
+                      <option value="4">4 Guests</option>
+                      <option value="6">6 Guests</option>
+                      <option value="8+">8+ Family</option>
+                    </select>
+                  </div>
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs text-stone-400 mb-1">Special Dietary or Seating Notes</label>
+                  <input
+                    type="text"
+                    value={resForm.notes}
+                    onChange={e => setResForm({ ...resForm, notes: e.target.value })}
+                    placeholder="e.g., Quiet family corner, birthday arrangement"
+                    className="w-full bg-stone-950 border border-stone-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <button type="submit" className="w-full bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold py-3 rounded-xl transition">
+                    Validate & Preview Reservation Enquiry
+                  </button>
+                </div>
+              </form>
+
+              {resPreview && (
+                <div className="mt-4 bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-xs space-y-2">
+                  <div className="font-bold text-amber-300">Demonstration Reservation Enquiry Validated</div>
+                  <p className="text-stone-300">
+                    Prepared for <strong>{resPreview.name}</strong> ({resPreview.guests} guests on {resPreview.date} at {resPreview.time}). Note: No live restaurant booking server is connected in this demo.
+                  </p>
+                  <a
+                    href={`${PORTFOLIO_CONFIG.whatsappUrl}?text=${whatsappMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline font-semibold"
+                  >
+                    <span>Send this formatted enquiry via WhatsApp</span>
+                    <Icon name="external" className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
+            </div>
+          </section>
+        </div>
+      );
+    };
+
+    /* ============================================================================
+       PROJECT 03: EDUPATH ACADEMY (Educational Institution Website)
+    ============================================================================ */
+    const SAMPLE_COURSES = [
+      {
+        id: "ep-1",
+        title: "Modern Full-Stack Web Development",
+        category: "Web Development",
+        duration: "16 Weeks",
+        schedule: "Sat & Tue • 7:00 PM – 9:00 PM",
+        fee: "৳12,000",
+        level: "Beginner to Intermediate",
+        summary: "Learn semantic HTML5, modern CSS3, JavaScript ES6+, React fundamentals, and responsive web architecture through hands-on projects.",
+        modules: ["Semantic HTML5 & Accessibility", "Responsive Layouts with Flexbox & Grid", "Interactive JavaScript & DOM", "Component Architecture & Deployment"]
+      },
+      {
+        id: "ep-2",
+        title: "Spoken English & Professional Communication",
+        category: "Spoken English",
+        duration: "10 Weeks",
+        schedule: "Sun & Wed • 6:00 PM – 7:30 PM",
+        fee: "৳4,500",
+        level: "All Levels",
+        summary: "Build fluency, workplace presentation confidence, interview readiness, and practical everyday English communication.",
+        modules: ["Pronunciation & Active Listening", "Structured Public Speaking", "Business Email & Interview Prep", "Group Debates & Case Discussions"]
+      },
+      {
+        id: "ep-3",
+        title: "HSC Higher Mathematics & ICT Mastery",
+        category: "HSC Science & ICT",
+        duration: "24 Weeks",
+        schedule: "Mon & Thu • 4:30 PM – 6:30 PM",
+        fee: "৳6,000",
+        level: "HSC Candidates",
+        summary: "Concept-driven preparation covering HSC ICT programming (C & HTML), number systems, calculus, and board exam problem-solving.",
+        modules: ["Number Systems & Digital Devices", "Web Design & HTML Practicals", "C Programming Logic & Flowcharts", "Board Question Bank & Model Tests"]
+      },
+      {
+        id: "ep-4",
+        title: "Brand Identity & UI Graphic Design",
+        category: "Graphic Design",
+        duration: "12 Weeks",
+        schedule: "Fri & Sat • 3:00 PM – 5:00 PM",
+        fee: "৳8,500",
+        level: "Beginner Friendly",
+        summary: "Master visual hierarchy, typography, logo systems, social media creatives, and clean user interface wireframing.",
+        modules: ["Typography & Color Theory", "Vector Illustration & Logo Craft", "Social Media Campaign Kits", "Web UI Wireframing Fundamentals"]
+      }
+    ];
+
+    const SAMPLE_TEACHERS = [
+      { name: "Sample Profile: Rafiqul Islam", role: "Lead Instructor — Web Engineering", bio: "Fictional sample instructor profile demonstrating how faculty credentials and teaching focus areas are displayed." },
+      { name: "Sample Profile: Tahmina Akter", role: "Senior Mentor — English & Communication", bio: "Fictional sample instructor profile representing academic mentorship in spoken fluency and career readiness." },
+      { name: "Sample Profile: Mahmudul Hasan", role: "Instructor — HSC ICT & Logic", bio: "Fictional sample instructor profile highlighting structured board-exam preparation and programming fundamentals." }
+    ];
+
+    const EduPathApp = () => {
+      const [courseFilter, setCourseFilter] = useState("All");
+      const [activeCourse, setActiveCourse] = useState(null);
+      const [admission, setAdmission] = useState({ studentName: "", phone: "", course: SAMPLE_COURSES[0].title });
+      const [admissionError, setAdmissionError] = useState("");
+      const [admissionPreview, setAdmissionPreview] = useState(null);
+
+      const categories = ["All", "Web Development", "Spoken English", "HSC Science & ICT", "Graphic Design"];
+      const visibleCourses = courseFilter === "All" ? SAMPLE_COURSES : SAMPLE_COURSES.filter(c => c.category === courseFilter);
+
+      const handleAdmissionSubmit = (e) => {
+        e.preventDefault();
+        setAdmissionError("");
+        if (!admission.studentName.trim()) {
+          setAdmissionError("Please enter the student's full name.");
+          return;
+        }
+        if (!/^(\+88)?01[3-9]\d{8}$/.test(admission.phone.replace(/\s+/g, ""))) {
+          setAdmissionError("Please enter a valid Bangladeshi mobile number.");
+          return;
+        }
+        setAdmissionPreview({ ...admission });
+      };
+
+      return (
+        <div className="min-h-screen bg-[#090D16] text-slate-100 font-sans">
+          <div className="bg-blue-500/10 border-b border-blue-500/20 px-4 py-2 text-center text-xs text-blue-200">
+            <strong>Portfolio Demonstration Project:</strong> EduPath Academy uses clearly labeled fictional sample courses, faculty profiles, and admission enquiry validation.
+          </div>
+
+          <header className="sticky top-12 z-30 bg-[#090D16]/95 backdrop-blur-md border-b border-slate-800">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-extrabold text-white">EP</div>
+                <span className="font-extrabold tracking-tight text-lg">EDUPATH <span className="text-blue-400">ACADEMY</span></span>
+              </div>
+              <nav className="hidden sm:flex items-center gap-6 text-sm text-slate-300">
+                <a href="#ep-courses" className="hover:text-blue-400">Courses</a>
+                <a href="#ep-faculty" className="hover:text-blue-400">Sample Faculty</a>
+                <a href="#ep-admission" className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg">Admission Enquiry</a>
+              </nav>
+            </div>
+          </header>
+
+          <section className="py-16 md:py-20 px-4 sm:px-6 border-b border-slate-800 bg-gradient-to-br from-blue-950/30 via-[#090D16] to-slate-950">
+            <div className="max-w-6xl mx-auto grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-7 space-y-5">
+                <span className="inline-block text-xs font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                  Skill Development & Academic Excellence • Bangladesh
+                </span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                  Structured Learning Paths for Future-Ready <span className="text-blue-400">Students.</span>
+                </h1>
+                <p className="text-slate-400 text-base sm:text-lg max-w-xl">
+                  Practical mentorship in Web Development, Spoken English, HSC Science & ICT, and Design—built around clear syllabi and hands-on practice.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a href="#ep-courses" className="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-lg transition">
+                    Explore Courses
+                  </a>
+                  <a href="#ep-admission" className="bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-semibold px-6 py-3 rounded-lg transition">
+                    Request Admission Info
+                  </a>
+                </div>
+              </div>
+              <div className="md:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+                <div className="text-xs font-mono text-blue-400 uppercase">Academic Framework</div>
+                <ul className="space-y-3 text-sm text-slate-300">
+                  <li className="flex items-center gap-2.5"><Icon name="check" className="w-4 h-4 text-blue-400 shrink-0" /> Small batch sizes for personal feedback</li>
+                  <li className="flex items-center gap-2.5"><Icon name="check" className="w-4 h-4 text-blue-400 shrink-0" /> Weekly practical assignments & assessments</li>
+                  <li className="flex items-center gap-2.5"><Icon name="check" className="w-4 h-4 text-blue-400 shrink-0" /> Transparent BDT fee structure</li>
+                  <li className="flex items-center gap-2.5"><Icon name="check" className="w-4 h-4 text-blue-400 shrink-0" /> Hybrid campus & live online support</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="ep-courses" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+              <div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold">Available Programs</h2>
+                <p className="text-sm text-slate-400 mt-1">Filter by discipline and inspect complete course modules.</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {categories.map(cat => (
+                  <button
+                    key={cat}
+                    onClick={() => setCourseFilter(cat)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
+                      courseFilter === cat ? "bg-blue-600 text-white" : "bg-slate-900 text-slate-300 border border-slate-800 hover:bg-slate-800"
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {visibleCourses.map(course => (
+                <div key={course.id} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-mono text-blue-400 mb-2">
+                      <span>{course.category}</span>
+                      <span>{course.duration}</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-white">{course.title}</h3>
+                    <p className="text-sm text-slate-400 mt-2">{course.summary}</p>
+                  </div>
+                  <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+                    <div>
+                      <span className="text-xs text-slate-400 block">Course Fee</span>
+                      <span className="font-mono font-bold text-lg text-white">{course.fee}</span>
+                    </div>
+                    <button
+                      onClick={() => setActiveCourse(course)}
+                      className="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition"
+                    >
+                      View Syllabus
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="ep-faculty" className="bg-slate-950 border-y border-slate-800 py-14 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="mb-8">
+                <span className="text-xs font-mono uppercase text-blue-400">Fictional Sample Data</span>
+                <h2 className="text-2xl font-extrabold mt-1">Instructor Profiles (Sample Demonstration)</h2>
+              </div>
+              <div className="grid md:grid-cols-3 gap-6">
+                {SAMPLE_TEACHERS.map((t, idx) => (
+                  <div key={idx} className="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3">
+                    <div className="w-11 h-11 rounded-full bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center font-bold">
+                      0{idx + 1}
+                    </div>
+                    <h3 className="font-bold text-base">{t.name}</h3>
+                    <div className="text-xs font-mono text-blue-400">{t.role}</div>
+                    <p className="text-sm text-slate-400">{t.bio}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="ep-admission" className="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+            <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8">
+              <h2 className="text-2xl font-bold">Admission Enquiry Form</h2>
+              <p className="text-sm text-slate-400 mt-1 mb-6">Submit student details to validate and preview an admission counselling request.</p>
+
+              {admissionError && (
+                <div className="mb-4 bg-red-500/15 border border-red-500/40 text-red-200 text-xs p-3 rounded-lg">
+                  {admissionError}
+                </div>
+              )}
+
+              <form onSubmit={handleAdmissionSubmit} className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1">Student Full Name *</label>
+                  <input
+                    type="text"
+                    value={admission.studentName}
+                    onChange={e => setAdmission({ ...admission, studentName: e.target.value })}
+                    placeholder="e.g., Farhan Sadik"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-slate-400 mb-1">Student Mobile Number *</label>
+                  <input
+                    type="tel"
+                    value={admission.phone}
+                    onChange={e => setAdmission({ ...admission, phone: e.target.value })}
+                    placeholder="e.g., 01912345678"
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="block text-xs text-slate-400 mb-1">Preferred Program</label>
+                  <select
+                    value={admission.course}
+                    onChange={e => setAdmission({ ...admission, course: e.target.value })}
+                    className="w-full bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  >
+                    {SAMPLE_COURSES.map(c => (
+                      <option key={c.id} value={c.title}>{c.title} ({c.fee})</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="sm:col-span-2">
+                  <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-xl transition">
+                    Validate Admission Enquiry
+                  </button>
+                </div>
+              </form>
+
+              {admissionPreview && (
+                <div className="mt-5 bg-blue-500/10 border border-blue-500/30 rounded-xl p-4 text-xs space-y-1">
+                  <div className="font-bold text-blue-300">Demonstration Admission Enquiry Validated</div>
+                  <p className="text-slate-300">
+                    Recorded locally for <strong>{admissionPreview.studentName}</strong> interested in <strong>{admissionPreview.course}</strong>. No external admission backend is connected in this demo.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {activeCourse && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+              <div className="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 space-y-4 relative">
+                <button
+                  onClick={() => setActiveCourse(null)}
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-slate-800 hover:bg-slate-700"
+                  aria-label="Close syllabus"
+                >
+                  <Icon name="close" className="w-5 h-5" />
+                </button>
+                <span className="text-xs font-mono text-blue-400">{activeCourse.category} • {activeCourse.level}</span>
+                <h3 className="text-2xl font-bold">{activeCourse.title}</h3>
+                <p className="text-sm text-slate-300">{activeCourse.summary}</p>
+                <div className="bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-1.5 text-xs">
+                  <div><strong>Duration:</strong> {activeCourse.duration}</div>
+                  <div><strong>Batch Schedule:</strong> {activeCourse.schedule}</div>
+                  <div><strong>Program Fee:</strong> {activeCourse.fee}</div>
+                </div>
+                <div>
+                  <div className="text-xs font-bold uppercase text-slate-400 mb-2">Core Syllabus Modules</div>
+                  <ul className="space-y-1.5 text-sm text-slate-300">
+                    {activeCourse.modules.map((m, i) => (
+                      <li key={i} className="flex items-center gap-2">
+                        <span className="text-blue-400 font-mono text-xs">0{i + 1}.</span>
+                        <span>{m}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <button
+                  onClick={() => {
+                    setAdmission({ ...admission, course: activeCourse.title });
+                    setActiveCourse(null);
+                    document.getElementById("ep-admission")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl"
+                >
+                  Select This Course in Enquiry Form
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    /* ============================================================================
+       PROJECT 04: NEXORA DIGITAL (Digital Agency Website)
+    ============================================================================ */
+    const SAMPLE_CASE_STUDIES = [
+      { title: "Sample Case Study: FinGrid Retail Portal", tag: "Web Engineering", desc: "Demonstration concept showcasing high-contrast product architecture and responsive dashboard layouts." },
+      { title: "Sample Case Study: Meridian Logistics Web", tag: "Brand & Web", desc: "Demonstration concept illustrating B2B service clarity, route coverage maps, and structured lead capture." },
+      { title: "Sample Case Study: Aura Botanics Store", tag: "E-Commerce UX", desc: "Demonstration concept exploring minimalist editorial storytelling paired with streamlined cart interactions." }
+    ];
+
+    const NexoraDigitalApp = () => {
+      const [caseFilter, setCaseFilter] = useState("All");
+      const [brief, setBrief] = useState({ name: "", email: "", scope: "Website Design & Build", details: "" });
+      const [briefError, setBriefError] = useState("");
+      const [briefPreview, setBriefPreview] = useState(null);
+
+      const visibleCases = caseFilter === "All" ? SAMPLE_CASE_STUDIES : SAMPLE_CASE_STUDIES.filter(c => c.tag === caseFilter);
+
+      const handleBriefSubmit = (e) => {
+        e.preventDefault();
+        setBriefError("");
+        if (!brief.name.trim() || !brief.email.includes("@") || !brief.details.trim()) {
+          setBriefError("Please complete your name, valid email address, and project overview.");
+          return;
+        }
+        setBriefPreview({ ...brief });
+      };
+
+      return (
+        <div className="min-h-screen bg-[#070B0A] text-zinc-100 font-sans">
+          <div className="bg-emerald-500/10 border-b border-emerald-500/20 px-4 py-2 text-center text-xs text-emerald-200">
+            <strong>Portfolio Demonstration Project:</strong> Nexora Digital is a fictional digital agency website built by Ikhtiyar using sample case studies and sample team profiles.
+          </div>
+
+          <header className="sticky top-12 z-30 bg-[#070B0A]/95 backdrop-blur-md border-b border-zinc-800">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-500 text-zinc-950 font-extrabold flex items-center justify-center">NX</div>
+                <span className="font-extrabold tracking-tight text-lg">NEXORA <span className="text-emerald-400">DIGITAL</span></span>
+              </div>
+              <nav className="hidden sm:flex items-center gap-6 text-sm text-zinc-300">
+                <a href="#nx-services" className="hover:text-emerald-400">Capabilities</a>
+                <a href="#nx-work" className="hover:text-emerald-400">Sample Work</a>
+                <a href="#nx-team" className="hover:text-emerald-400">Sample Team</a>
+                <a href="#nx-contact" className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-4 py-2 rounded-lg">Start a Brief</a>
+              </nav>
+            </div>
+          </header>
+
+          <section className="py-16 md:py-24 px-4 sm:px-6 border-b border-zinc-800 bg-gradient-to-br from-emerald-950/25 via-[#070B0A] to-zinc-950">
+            <div className="max-w-6xl mx-auto">
+              <div className="max-w-3xl space-y-6">
+                <span className="inline-block text-xs font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  Digital Product & Brand Studio (Sample Concept)
+                </span>
+                <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+                  We Engineer Clear, High-Impact <span className="text-emerald-400">Digital Systems.</span>
+                </h1>
+                <p className="text-zinc-400 text-lg max-w-2xl">
+                  Combining strategic UX, clean frontend engineering, and conversion-focused messaging to help ambitious brands stand out online.
+                </p>
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a href="#nx-contact" className="bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold px-6 py-3 rounded-lg transition">
+                    Scope a Project
+                  </a>
+                  <a href="#nx-work" className="bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold px-6 py-3 rounded-lg transition">
+                    View Sample Concepts
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="nx-services" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-8">Agency Capabilities</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {[
+                { title: "Digital Strategy", desc: "Information architecture, user journeys, and conversion planning." },
+                { title: "Web Engineering", desc: "Fast, accessible, responsive web applications built with modern standards." },
+                { title: "Visual Identity", desc: "Cohesive typography, color systems, and scalable UI component kits." },
+                { title: "Performance Audit", desc: "Technical SEO structure, Core Web Vitals tuning, and accessibility checks." }
+              ].map((s, i) => (
+                <div key={i} className="bg-zinc-900/75 border border-zinc-800 rounded-2xl p-6 space-y-2">
+                  <span className="text-xs font-mono text-emerald-400">0{i + 1}</span>
+                  <h3 className="font-bold text-lg">{s.title}</h3>
+                  <p className="text-sm text-zinc-400">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="nx-work" className="bg-zinc-950 border-y border-zinc-800 py-14 px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                  <span className="text-xs font-mono text-emerald-400 uppercase">Demonstration Showcase</span>
+                  <h2 className="text-2xl font-extrabold mt-1">Selected Sample Concepts</h2>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {["All", "Web Engineering", "Brand & Web", "E-Commerce UX"].map(tag => (
+                    <button
+                      key={tag}
+                      onClick={() => setCaseFilter(tag)}
+                      className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold ${
+                        caseFilter === tag ? "bg-emerald-500 text-zinc-950" : "bg-zinc-900 text-zinc-300 border border-zinc-800"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6">
+                {visibleCases.map((item, i) => (
+                  <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                      <span className="text-xs font-mono text-emerald-400">{item.tag}</span>
+                      <h3 className="font-bold text-lg mt-2">{item.title}</h3>
+                      <p className="text-sm text-zinc-400 mt-2">{item.desc}</p>
+                    </div>
+                    <div className="text-xs text-zinc-500 font-mono pt-3 border-t border-zinc-800">
+                      Sample Agency Concept • Non-Client Work
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="nx-team" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+            <span className="text-xs font-mono text-emerald-400 uppercase">Fictional Sample Profiles</span>
+            <h2 className="text-2xl font-extrabold mt-1 mb-6">Sample Studio Leadership</h2>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {[
+                { name: "Sample Profile: Aria Rahman", role: "Creative Director (Sample)" },
+                { name: "Sample Profile: Zayan Chowdhury", role: "Technical Architect (Sample)" },
+                { name: "Sample Profile: Nabila Karim", role: "UX Strategist (Sample)" }
+              ].map((m, i) => (
+                <div key={i} className="bg-zinc-900/70 border border-zinc-800 rounded-xl p-5">
+                  <div className="font-bold text-base">{m.name}</div>
+                  <div className="text-xs text-emerald-400 font-mono mt-1">{m.role}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="nx-contact" className="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+            <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 sm:p-8">
+              <h2 className="text-2xl font-bold">Start a Project Brief</h2>
+              <p className="text-sm text-zinc-400 mt-1 mb-6">Interactive demonstration form with input validation.</p>
+
+              {briefError && (
+                <div className="mb-4 bg-red-500/15 border border-red-500/40 text-red-200 text-xs p-3 rounded-lg">
+                  {briefError}
+                </div>
+              )}
+
+              <form onSubmit={handleBriefSubmit} className="space-y-4">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-1">Your Name *</label>
+                    <input
+                      type="text"
+                      value={brief.name}
+                      onChange={e => setBrief({ ...brief, name: e.target.value })}
+                      placeholder="Full Name"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-zinc-400 mb-1">Work Email *</label>
+                    <input
+                      type="email"
+                      value={brief.email}
+                      onChange={e => setBrief({ ...brief, email: e.target.value })}
+                      placeholder="name@company.com"
+                      className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1">Primary Focus</label>
+                  <select
+                    value={brief.scope}
+                    onChange={e => setBrief({ ...brief, scope: e.target.value })}
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  >
+                    <option>Website Design & Build</option>
+                    <option>E-Commerce Platform</option>
+                    <option>Brand Identity & UI System</option>
+                    <option>Website Redesign & Optimization</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs text-zinc-400 mb-1">Project Overview *</label>
+                  <textarea
+                    rows={3}
+                    value={brief.details}
+                    onChange={e => setBrief({ ...brief, details: e.target.value })}
+                    placeholder="Briefly describe your goals, timeline, and key requirements..."
+                    className="w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3.5 py-2.5 text-sm text-white"
+                  />
+                </div>
+                <button type="submit" className="w-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold py-3 rounded-xl transition">
+                  Validate Project Brief
+                </button>
+              </form>
+
+              {briefPreview && (
+                <div className="mt-5 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-xs space-y-1">
+                  <div className="font-bold text-emerald-300">Demonstration Brief Validated</div>
+                  <p className="text-zinc-300">
+                    Prepared for <strong>{briefPreview.name}</strong> ({briefPreview.scope}). No backend endpoint is connected in this demonstration build.
+                  </p>
+                </div>
+              )}
+            </div>
+          </section>
+        </div>
+      );
+    };
+
+    /* ============================================================================
+       MAIN PORTFOLIO WEBSITE: IKHTIYAR — THE WEB DEVELOPER
+    ============================================================================ */
+    const App = () => {
+      // Active mode: 'portfolio' | 'urbanwear' | 'foodhaven' | 'edupath' | 'nexora'
+      const [activeView, setActiveView] = useState("portfolio");
+      const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+      // Modals for Project Details & Source Code Architecture Inspection
+      const [detailProject, setDetailProject] = useState(null);
+      const [sourceProject, setSourceProject] = useState(null);
+
+      // Contact form state connected to Formspree
+      const [contactForm, setContactForm] = useState({ name: "", email: "", subject: "", message: "" });
+      const [contactErrors, setContactErrors] = useState({});
+      const [contactStatus, setContactStatus] = useState(null); // null | 'submitting' | 'success' | 'error'
+      const [copiedField, setCopiedField] = useState(""); // "" | "email" | "whatsapp"
+
+      const launchDemo = (demoKey) => {
+        if (demoKey === "portfolio") {
+          setActiveView("portfolio");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        setActiveView(demoKey);
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      const handleContactSubmit = async (e) => {
+        e.preventDefault();
+        const errs = {};
+        if (!contactForm.name.trim() || contactForm.name.trim().length < 2) {
+          errs.name = "Please enter your name (at least 2 characters).";
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactForm.email.trim())) {
+          errs.email = "Please enter a valid email address.";
+        }
+        if (!contactForm.subject.trim() || contactForm.subject.trim().length < 3) {
+          errs.subject = "Please enter a brief subject.";
+        }
+        if (!contactForm.message.trim() || contactForm.message.trim().length < 10) {
+          errs.message = "Please write a message of at least 10 characters.";
+        }
+
+        setContactErrors(errs);
+        if (Object.keys(errs).length > 0) {
+          setContactStatus(null);
+          return;
+        }
+
+        setContactStatus("submitting");
+
+        try {
+          const response = await fetch(PORTFOLIO_CONFIG.contactEndpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              name: contactForm.name.trim(),
+              email: contactForm.email.trim(),
+              subject: contactForm.subject.trim(),
+              message: contactForm.message.trim()
+            })
+          });
+
+          if (response.ok) {
+            setContactStatus("success");
+            setContactForm({ name: "", email: "", subject: "", message: "" });
+          } else {
+            setContactStatus("error");
+          }
+        } catch (err) {
+          setContactStatus("error");
+        }
+      };
+
+      const copyToClipboard = (text, fieldKey) => {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+          document.execCommand("copy");
+          setCopiedField(fieldKey);
+          setTimeout(() => setCopiedField(""), 2400);
+        } catch (err) {
+          // Graceful fallback
+        }
+        document.body.removeChild(textArea);
+      };
+
+      /* --------------------------------------------------------------------------
+         LIVE DEMO SWITCHER BAR (Shown whenever viewing one of the 4 demo projects)
+      -------------------------------------------------------------------------- */
+      if (activeView !== "portfolio") {
+        const demoMeta = PORTFOLIO_PROJECTS.find(p => p.demoKey === activeView);
+        return (
+          <div className="min-h-screen bg-[#080808]">
+            <div className="sticky top-0 z-50 h-12 bg-[#080808]/95 backdrop-blur-md border-b border-[#252525] px-3 sm:px-6 flex items-center justify-between gap-2">
+              <button
+                onClick={() => launchDemo("portfolio")}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-white hover:text-[#E63946] transition"
+              >
+                <Icon name="arrowLeft" className="w-4 h-4 text-[#E63946]" />
+                <span>Back to <strong className="tracking-tight">IKHTIYAR.</strong></span>
+              </button>
+
+              <div className="flex items-center gap-1.5 overflow-x-auto">
+                {PORTFOLIO_PROJECTS.filter(p => p.demoKey !== "portfolio").map(proj => (
+                  <button
+                    key={proj.id}
+                    onClick={() => launchDemo(proj.demoKey)}
+                    className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition ${
+                      activeView === proj.demoKey
+                        ? "bg-[#E63946] text-white"
+                        : "bg-[#111111] text-[#A1A1AA] hover:text-white border border-[#252525]"
+                    }`}
+                  >
+                    {proj.number}. {proj.name}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                onClick={() => setSourceProject(demoMeta)}
+                className="hidden md:inline-flex items-center gap-1.5 text-xs font-mono text-[#A1A1AA] hover:text-white bg-[#111111] border border-[#252525] px-2.5 py-1 rounded-md"
+              >
+                <Icon name="code" className="w-3.5 h-3.5 text-[#E63946]" />
+                <span>Architecture</span>
+              </button>
+            </div>
+
+            {activeView === "urbanwear" && <UrbanWearApp />}
+            {activeView === "foodhaven" && <FoodHavenApp />}
+            {activeView === "edupath" && <EduPathApp />}
+            {activeView === "nexora" && <NexoraDigitalApp />}
+
+            {sourceProject && (
+              <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+                <div className="bg-[#111111] border border-[#252525] rounded-2xl max-w-2xl w-full p-6 space-y-4 relative max-h-[90vh] overflow-y-auto">
+                  <button
+                    onClick={() => setSourceProject(null)}
+                    className="absolute top-4 right-4 p-2 rounded-lg bg-[#161616] hover:bg-[#252525] text-white"
+                    aria-label="Close modal"
+                  >
+                    <Icon name="close" className="w-5 h-5" />
+                  </button>
+                  <div className="text-xs font-mono text-[#E63946] uppercase">Project {sourceProject.number} • Repository & Architecture</div>
+                  <h3 className="text-2xl font-bold">{sourceProject.name}</h3>
+                  <div className="bg-[#080808] border border-[#252525] rounded-xl p-4 font-mono text-xs text-zinc-300 whitespace-pre overflow-x-auto">
+                    {sourceProject.architecture.structure}
+                  </div>
+                  <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3.5 text-xs text-amber-200">
+                    <strong>External GitHub Link Notice:</strong> External GitHub repository URL is not yet configured. You can inspect and test the complete live implementation directly within this portfolio ecosystem.
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      /* --------------------------------------------------------------------------
+         MAIN PORTFOLIO VIEW (IKHTIYAR — THE WEB DEVELOPER)
+      -------------------------------------------------------------------------- */
+      return (
+        <div className="min-h-screen bg-[#080808] text-white bg-grid-pattern">
+          {/* =====================================================================
+              A. STICKY NAVIGATION
+          ===================================================================== */}
+          <header className="sticky top-0 z-40 bg-[#080808]/90 backdrop-blur-md border-b border-[#252525]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+              <a href="#home" className="flex items-center gap-3 group" aria-label="Ikhtiyar Home">
+                <IKMonogram size={36} />
+                <div>
+                  <span className="font-extrabold text-xl tracking-tight text-white block leading-none">
+                    IKHTIYAR<span className="text-[#E63946]">.</span>
+                  </span>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#A1A1AA]">
+                    The Web Developer
+                  </span>
+                </div>
+              </a>
+
+              {/* Desktop Navigation */}
+              <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#A1A1AA]" aria-label="Primary Navigation">
+                <a href="#home" className="hover:text-white transition">Home</a>
+                <a href="#about" className="hover:text-white transition">About</a>
+                <a href="#skills" className="hover:text-white transition">Skills</a>
+                <a href="#projects" className="hover:text-white transition">Projects</a>
+                <a href="#services" className="hover:text-white transition">Services</a>
+                <a href="#contact" className="hover:text-white transition">Contact</a>
+              </nav>
+
+              <div className="hidden md:flex items-center gap-3">
+                <a
+                  href="#contact"
+                  className="bg-[#E63946] hover:bg-[#D62839] text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition red-glow-subtle"
+                >
+                  Let's Talk
+                </a>
+              </div>
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="md:hidden p-2.5 rounded-xl bg-[#111111] border border-[#252525] text-white"
+                aria-label="Toggle Menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                <Icon name={mobileMenuOpen ? "close" : "menu"} className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Mobile Drawer */}
+            {mobileMenuOpen && (
+              <div className="md:hidden bg-[#111111] border-b border-[#252525] px-4 py-5 space-y-3">
+                {[
+                  { label: "Home", href: "#home" },
+                  { label: "About", href: "#about" },
+                  { label: "Skills", href: "#skills" },
+                  { label: "Projects", href: "#projects" },
+                  { label: "Services", href: "#services" },
+                  { label: "Contact", href: "#contact" }
+                ].map(link => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="block py-2 text-base font-medium text-[#A1A1AA] hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-center bg-[#E63946] hover:bg-[#D62839] text-white font-semibold py-3 rounded-xl mt-2"
+                >
+                  Let's Talk
+                </a>
+              </div>
+            )}
+          </header>
+
+          {/* =====================================================================
+              B. HERO SECTION
+          ===================================================================== */}
+          <section id="home" className="relative overflow-hidden border-b border-[#252525]">
+            <div className="pointer-events-none absolute -top-28 right-1/4 w-96 h-96 rounded-full bg-[#E63946]/10 blur-3xl"></div>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid lg:grid-cols-12 gap-12 items-center">
+              <div className="lg:col-span-7 space-y-6">
+                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#111111] border border-[#252525] text-xs font-mono text-[#A1A1AA]">
+                  <span className="w-2 h-2 rounded-full bg-[#E63946]"></span>
+                  <span>IKHTIYAR — THE WEB DEVELOPER</span>
+                </div>
+
+                <div className="space-y-3">
+                  <p className="text-lg sm:text-xl font-semibold text-[#E63946] tracking-tight">
+                    Hi, I'm Ikhtiyar.
+                  </p>
+                  <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                    Building Digital Experiences That Matter.
+                  </h1>
+                </div>
+
+                <p className="text-base sm:text-lg text-[#A1A1AA] max-w-2xl leading-relaxed">
+                  I'm a web developer passionate about creating modern, responsive, and user-friendly websites that help businesses establish their digital presence.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4 pt-2">
+                  <a
+                    href="#projects"
+                    className="inline-flex items-center gap-2 bg-[#E63946] hover:bg-[#D62839] text-white font-semibold px-7 py-3.5 rounded-xl transition red-glow"
+                  >
+                    <span>Explore My Work</span>
+                    <Icon name="arrowRight" className="w-4 h-4" />
+                  </a>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 bg-[#111111] hover:bg-[#161616] border border-[#252525] text-white font-semibold px-7 py-3.5 rounded-xl transition"
+                  >
+                    <span>Let's Talk</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Developer-Inspired Terminal Config Card */}
+              <div className="lg:col-span-5">
+                <div className="bg-[#111111] border border-[#252525] rounded-2xl overflow-hidden shadow-2xl">
+                  <div className="px-4 py-3 bg-[#161616] border-b border-[#252525] flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <span className="w-3 h-3 rounded-full bg-[#E63946]"></span>
+                      <span className="w-3 h-3 rounded-full bg-zinc-700"></span>
+                      <span className="w-3 h-3 rounded-full bg-zinc-700"></span>
+                    </div>
+                    <span className="text-xs font-mono text-[#A1A1AA]">ikhtiyar.config.js</span>
+                  </div>
+                  <div className="p-6 font-mono text-xs sm:text-sm space-y-2.5 leading-relaxed">
+                    <div><span className="text-[#E63946]">const</span> <span className="text-white">developer</span> = &#123;</div>
+                    <div className="pl-4"><span className="text-[#A1A1AA]">name:</span> <span className="text-emerald-400">"Ikhtiyar"</span>,</div>
+                    <div className="pl-4"><span className="text-[#A1A1AA]">brand:</span> <span className="text-emerald-400">"IKHTIYAR — THE WEB DEVELOPER"</span>,</div>
+                    <div className="pl-4"><span className="text-[#A1A1AA]">email:</span> <span className="text-emerald-400">"aurthyislam77@gmail.com"</span>,</div>
+                    <div className="pl-4"><span className="text-[#A1A1AA]">whatsapp:</span> <span className="text-emerald-400">"+880 1981-578877"</span>,</div>
+                    <div className="pl-4"><span className="text-[#A1A1AA]">focus:</span> [</div>
+                    <div className="pl-8 text-zinc-300">"Modern Responsive Websites",</div>
+                    <div className="pl-8 text-zinc-300">"Clean Frontend Architecture",</div>
+                    <div className="pl-8 text-zinc-300">"Performance & Clarity"</div>
+                    <div className="pl-4">]</div>
+                    <div>&#125;;</div>
+                  </div>
+                  <div className="px-6 py-3.5 bg-[#080808] border-t border-[#252525] flex items-center justify-between text-xs text-[#A1A1AA]">
+                    <span>Interactive Demos Ready</span>
+                    <button
+                      onClick={() => launchDemo("urbanwear")}
+                      className="text-[#E63946] hover:underline font-semibold inline-flex items-center gap-1"
+                    >
+                      <span>Launch Demo 01</span>
+                      <Icon name="arrowRight" className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              C. ABOUT ME SECTION
+          ===================================================================== */}
+          <section id="about" className="py-20 md:py-24 border-b border-[#252525]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-start">
+              <div className="lg:col-span-5 space-y-4">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#E63946]">01 / Identity & Philosophy</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">A Little About Me</h2>
+                <div className="w-14 h-1 bg-[#E63946] rounded-full"></div>
+              </div>
+
+              <div className="lg:col-span-7 space-y-6">
+                <p className="text-lg sm:text-xl text-white font-medium leading-relaxed">
+                  I'm Ikhtiyar, a web developer interested in building clean, modern, and functional digital experiences. I enjoy combining creativity, technology, and problem-solving to create websites that look great and work smoothly.
+                </p>
+                <p className="text-base text-[#A1A1AA] leading-relaxed">
+                  Every website should serve a clear purpose: communicating trust, guiding visitors effortlessly, and performing reliably across every screen size. My approach centers on structured semantic code, thoughtful visual hierarchy, and practical functionality that helps businesses and individuals present their best work online.
+                </p>
+
+                <div className="grid sm:grid-cols-3 gap-4 pt-4">
+                  <div className="bg-[#111111] border border-[#252525] p-5 rounded-xl">
+                    <div className="text-xs font-mono text-[#E63946] mb-1">PRINCIPLE 01</div>
+                    <div className="font-bold text-white text-sm">Clarity Over Clutter</div>
+                    <p className="text-xs text-[#A1A1AA] mt-1.5">Intentional layouts where every element earns its space.</p>
+                  </div>
+                  <div className="bg-[#111111] border border-[#252525] p-5 rounded-xl">
+                    <div className="text-xs font-mono text-[#E63946] mb-1">PRINCIPLE 02</div>
+                    <div className="font-bold text-white text-sm">Responsive Precision</div>
+                    <p className="text-xs text-[#A1A1AA] mt-1.5">Consistent usability on mobile phones, tablets, and desktops.</p>
+                  </div>
+                  <div className="bg-[#111111] border border-[#252525] p-5 rounded-xl">
+                    <div className="text-xs font-mono text-[#E63946] mb-1">PRINCIPLE 03</div>
+                    <div className="font-bold text-white text-sm">Real Functionality</div>
+                    <p className="text-xs text-[#A1A1AA] mt-1.5">Interactive components backed by clean, maintainable logic.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              D. SKILLS SECTION
+          ===================================================================== */}
+          <section id="skills" className="py-20 md:py-24 border-b border-[#252525]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-2xl mb-12 space-y-3">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#E63946]">02 / Capabilities</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Core Technical & Creative Skills</h2>
+                <p className="text-[#A1A1AA] text-base">
+                  Focused capabilities spanning semantic frontend development, responsive design, optimization, and clear web content.
+                </p>
+              </div>
+
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {SKILLS_LIST.map((skill, idx) => (
+                  <div
+                    key={skill.name}
+                    className="bg-[#111111] border border-[#252525] hover:border-[#E63946]/60 rounded-2xl p-6 transition group flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <span className="text-xs font-mono text-[#A1A1AA] group-hover:text-[#E63946] transition">
+                          0{idx + 1}
+                        </span>
+                        <span className="text-[11px] font-mono px-2.5 py-0.5 rounded bg-[#080808] border border-[#252525] text-[#A1A1AA]">
+                          {skill.tag}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-white group-hover:text-[#E63946] transition">
+                        {skill.name}
+                      </h3>
+                      <p className="text-sm text-[#A1A1AA] mt-2.5 leading-relaxed">
+                        {skill.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              E. SERVICES SECTION
+          ===================================================================== */}
+          <section id="services" className="py-20 md:py-24 border-b border-[#252525] bg-[#111111]/40">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="max-w-2xl mb-12 space-y-3">
+                <span className="text-xs font-mono uppercase tracking-widest text-[#E63946]">03 / Solutions</span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Web Development Services</h2>
+                <p className="text-[#A1A1AA] text-base">
+                  Practical digital solutions designed to help businesses and creators launch, modernize, and communicate clearly online.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {SERVICES_LIST.map((srv, idx) => (
+                  <div
+                    key={srv.title}
+                    className="bg-[#111111] border border-[#252525] hover:border-[#E63946]/60 rounded-2xl p-7 transition flex flex-col justify-between space-y-5"
+                  >
+                    <div className="space-y-4">
+                      <div className="w-12 h-12 rounded-xl bg-[#080808] border border-[#252525] text-[#E63946] flex items-center justify-center">
+                        <Icon name={srv.icon} className="w-6 h-6" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white">{srv.title}</h3>
+                      <p className="text-sm text-[#A1A1AA] leading-relaxed">{srv.desc}</p>
+                    </div>
+                    <div className="pt-2 border-t border-[#252525] flex items-center justify-between text-xs font-mono text-[#A1A1AA]">
+                      <span>SERVICE 0{idx + 1}</span>
+                      <a href="#contact" className="text-white hover:text-[#E63946] transition inline-flex items-center gap-1">
+                        <span>Enquire</span>
+                        <Icon name="arrowRight" className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              F. FEATURED PROJECTS SHOWCASE (All 5 Projects Connected)
+          ===================================================================== */}
+          <section id="projects" className="py-20 md:py-24 border-b border-[#252525]">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                <div className="space-y-3 max-w-2xl">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#E63946]">04 / Featured Work</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Portfolio Projects & Live Demonstrations</h2>
+                  <p className="text-[#A1A1AA] text-base">
+                    Explore five complete web applications. Click <strong className="text-white">Live Demo</strong> on any project card to launch and interact with the full working website immediately.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid lg:grid-cols-2 gap-8">
+                {PORTFOLIO_PROJECTS.map((project) => (
+                  <article
+                    key={project.id}
+                    className="bg-[#111111] border border-[#252525] hover:border-[#E63946]/60 rounded-2xl overflow-hidden flex flex-col justify-between transition group"
+                  >
+                    {/* Custom Editorial Thumbnail Header */}
+                    <div>
+                      <div className="relative h-52 bg-[#080808] border-b border-[#252525] p-6 flex flex-col justify-between overflow-hidden">
+                        <div
+                          className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full opacity-20 blur-2xl"
+                          style={{ backgroundColor: project.accentColor }}
+                        ></div>
+
+                        <div className="flex items-center justify-between gap-2 z-10">
+                          <span className="text-xs font-mono px-2.5 py-1 rounded bg-[#111111] border border-[#252525] text-[#A1A1AA]">
+                            PROJECT {project.number}
+                          </span>
+                          <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-[#161616] border border-[#252525] text-zinc-300">
+                            {project.badge}
+                          </span>
+                        </div>
+
+                        <div className="z-10 my-auto">
+                          <div className="text-xs font-mono uppercase tracking-wider mb-1" style={{ color: project.accentColor }}>
+                            {project.category}
+                          </div>
+                          <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                            {project.name}
+                          </h3>
+                        </div>
+
+                        <div className="z-10 flex items-center justify-between text-xs font-mono text-[#A1A1AA]">
+                          <span>Interactive Web Application</span>
+                          <span className="text-white group-hover:text-[#E63946] transition">Ready to Test →</span>
+                        </div>
+                      </div>
+
+                      <div className="p-6 space-y-4">
+                        <p className="text-sm text-[#A1A1AA] leading-relaxed">
+                          {project.shortDesc}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2">
+                          {project.tech.map(t => (
+                            <span
+                              key={t}
+                              className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#080808] border border-[#252525] text-zinc-300"
+                            >
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Action Buttons: Live Demo, Source Code, View Details */}
+                    <div className="px-6 pb-6 pt-2 flex flex-wrap items-center gap-2.5">
+                      <button
+                        onClick={() => launchDemo(project.demoKey)}
+                        className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-2 bg-[#E63946] hover:bg-[#D62839] text-white text-sm font-semibold py-2.5 px-4 rounded-xl transition"
+                      >
+                        <Icon name="play" className="w-3.5 h-3.5" />
+                        <span>{project.demoKey === "portfolio" ? "Active Hub" : "Live Demo"}</span>
+                      </button>
+
+                      <button
+                        onClick={() => setSourceProject(project)}
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#080808] hover:bg-[#161616] border border-[#252525] text-white text-sm font-medium py-2.5 px-4 rounded-xl transition"
+                      >
+                        <Icon name="code" className="w-4 h-4 text-[#A1A1AA]" />
+                        <span>Source Code</span>
+                      </button>
+
+                      <button
+                        onClick={() => setDetailProject(project)}
+                        className="inline-flex items-center justify-center gap-1.5 bg-[#080808] hover:bg-[#161616] border border-[#252525] text-white text-sm font-medium py-2.5 px-4 rounded-xl transition"
+                      >
+                        <Icon name="info" className="w-4 h-4 text-[#A1A1AA]" />
+                        <span>View Details</span>
+                      </button>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              G. CONTACT SECTION (Live Formspree + Email + WhatsApp 01981578877)
+          ===================================================================== */}
+          <section id="contact" className="py-20 md:py-24">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12">
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-3">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#E63946]">05 / Contact</span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">Let's Build Something Great Together.</h2>
+                  <p className="text-[#A1A1AA] text-base leading-relaxed">
+                    Have a website idea, redesign goal, or project enquiry? Send a message via the contact form, email directly, or start a WhatsApp conversation.
+                  </p>
+                </div>
+
+                {/* Direct Contact Channels Card */}
+                <div className="bg-[#111111] border border-[#252525] rounded-2xl p-6 space-y-4">
+                  <div className="text-xs font-mono uppercase text-[#E63946]">Direct Contact Channels</div>
+
+                  <div className="space-y-4 text-sm">
+                    {/* Email Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252525] pb-3.5">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-[#080808] border border-[#252525] flex items-center justify-center text-[#E63946] shrink-0 mt-0.5">
+                          <Icon name="mail" className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#A1A1AA] block">Email Address</span>
+                          <a
+                            href={`mailto:${PORTFOLIO_CONFIG.contactEmail}`}
+                            className="font-mono text-xs sm:text-sm text-white hover:text-[#E63946] transition break-all"
+                          >
+                            {PORTFOLIO_CONFIG.contactEmail}
+                          </a>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(PORTFOLIO_CONFIG.contactEmail, "email")}
+                        className="inline-flex items-center gap-1.5 bg-[#161616] hover:bg-[#252525] border border-[#252525] text-xs font-medium text-zinc-200 px-3 py-1.5 rounded-lg transition shrink-0"
+                        aria-label="Copy email address"
+                      >
+                        <Icon name={copiedField === "email" ? "check" : "copy"} className="w-3.5 h-3.5 text-[#E63946]" />
+                        <span>{copiedField === "email" ? "Copied" : "Copy"}</span>
+                      </button>
+                    </div>
+
+                    {/* WhatsApp Row */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#252525] pb-3.5">
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-[#080808] border border-[#252525] flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                          <Icon name="message" className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <span className="text-xs text-[#A1A1AA] block">WhatsApp ({PORTFOLIO_CONFIG.whatsappLocal})</span>
+                          <a
+                            href={PORTFOLIO_CONFIG.whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-xs sm:text-sm text-white hover:text-emerald-400 transition inline-flex items-center gap-1.5"
+                          >
+                            <span>{PORTFOLIO_CONFIG.whatsappDisplay}</span>
+                            <Icon name="external" className="w-3 h-3 text-emerald-400" />
+                          </a>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => copyToClipboard(PORTFOLIO_CONFIG.whatsappLocal, "whatsapp")}
+                        className="inline-flex items-center gap-1.5 bg-[#161616] hover:bg-[#252525] border border-[#252525] text-xs font-medium text-zinc-200 px-3 py-1.5 rounded-lg transition shrink-0"
+                        aria-label="Copy WhatsApp number"
+                      >
+                        <Icon name={copiedField === "whatsapp" ? "check" : "copy"} className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>{copiedField === "whatsapp" ? "Copied" : "Copy"}</span>
+                      </button>
+                    </div>
+
+                    {/* Configurable Social Placeholder Row */}
+                    <div className="flex items-center justify-between">
+                      <span className="text-[#A1A1AA]">Social Profiles</span>
+                      <span className="font-mono text-xs text-zinc-500">[GitHub / LinkedIn Not Yet Linked]</span>
+                    </div>
+                  </div>
+
+                  <div className="pt-2">
+                    <a
+                      href={`${PORTFOLIO_CONFIG.whatsappUrl}?text=${encodeURIComponent("Hi Ikhtiyar, I visited your portfolio and would like to discuss a website project.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold py-2.5 px-4 rounded-xl transition"
+                    >
+                      <Icon name="message" className="w-4 h-4" />
+                      <span>Chat on WhatsApp ({PORTFOLIO_CONFIG.whatsappLocal})</span>
+                      <Icon name="external" className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
+                <div className="bg-[#111111] border border-[#252525] rounded-2xl p-6 sm:p-8">
+                  <form onSubmit={handleContactSubmit} noValidate className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="ik-name" className="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+                          Your Name *
+                        </label>
+                        <input
+                          id="ik-name"
+                          name="name"
+                          type="text"
+                          value={contactForm.name}
+                          onChange={(e) => setContactForm({ ...contactForm, name: e.target.value })}
+                          placeholder="Enter your name"
+                          className="w-full bg-[#080808] border border-[#252525] focus:border-[#E63946] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none"
+                        />
+                        {contactErrors.name && <p className="text-xs text-[#E63946] mt-1.5">{contactErrors.name}</p>}
+                      </div>
+
+                      <div>
+                        <label htmlFor="ik-email" className="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+                          Email Address *
+                        </label>
+                        <input
+                          id="ik-email"
+                          name="email"
+                          type="email"
+                          value={contactForm.email}
+                          onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                          placeholder="you@example.com"
+                          className="w-full bg-[#080808] border border-[#252525] focus:border-[#E63946] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none"
+                        />
+                        {contactErrors.email && <p className="text-xs text-[#E63946] mt-1.5">{contactErrors.email}</p>}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="ik-subject" className="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+                        Subject *
+                      </label>
+                      <input
+                        id="ik-subject"
+                        name="subject"
+                        type="text"
+                        value={contactForm.subject}
+                        onChange={(e) => setContactForm({ ...contactForm, subject: e.target.value })}
+                        placeholder="e.g., Business Website Development Enquiry"
+                        className="w-full bg-[#080808] border border-[#252525] focus:border-[#E63946] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none"
+                      />
+                      {contactErrors.subject && <p className="text-xs text-[#E63946] mt-1.5">{contactErrors.subject}</p>}
+                    </div>
+
+                    <div>
+                      <label htmlFor="ik-message" className="block text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] mb-2">
+                        Message *
+                      </label>
+                      <textarea
+                        id="ik-message"
+                        name="message"
+                        rows={4}
+                        value={contactForm.message}
+                        onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                        placeholder="Tell me about your website requirements, timeline, or goals..."
+                        className="w-full bg-[#080808] border border-[#252525] focus:border-[#E63946] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none"
+                      />
+                      {contactErrors.message && <p className="text-xs text-[#E63946] mt-1.5">{contactErrors.message}</p>}
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={contactStatus === "submitting"}
+                      className="w-full bg-[#E63946] hover:bg-[#D62839] disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold py-3.5 px-6 rounded-xl transition red-glow-subtle"
+                    >
+                      {contactStatus === "submitting" ? "Sending Message..." : "Send Message"}
+                    </button>
+                  </form>
+
+                  {/* Real Formspree Submission Feedback */}
+                  {contactStatus === "success" && (
+                    <div role="status" className="mt-6 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 space-y-1.5">
+                      <div className="flex items-center gap-2 text-emerald-400 text-sm font-bold">
+                        <Icon name="check" className="w-5 h-5 shrink-0" />
+                        <span>Message Sent Successfully</span>
+                      </div>
+                      <p className="text-xs text-zinc-300 leading-relaxed">
+                        Thank you for reaching out! Your message has been delivered to Ikhtiyar.
+                      </p>
+                    </div>
+                  )}
+
+                  {contactStatus === "error" && (
+                    <div role="alert" className="mt-6 bg-red-500/10 border border-[#E63946]/40 rounded-xl p-4 space-y-2">
+                      <div className="flex items-center gap-2 text-[#E63946] text-sm font-bold">
+                        <Icon name="alert" className="w-5 h-5 shrink-0" />
+                        <span>Unable to Send Message</span>
+                      </div>
+                      <p className="text-xs text-zinc-300 leading-relaxed">
+                        There was a network or server issue submitting the form. You can reach Ikhtiyar directly via email at{" "}
+                        <a href={`mailto:${PORTFOLIO_CONFIG.contactEmail}`} className="text-white underline font-mono">
+                          {PORTFOLIO_CONFIG.contactEmail}
+                        </a>{" "}
+                        or WhatsApp at{" "}
+                        <a href={PORTFOLIO_CONFIG.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-emerald-400 underline font-mono">
+                          {PORTFOLIO_CONFIG.whatsappDisplay}
+                        </a>.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              FOOTER
+          ===================================================================== */}
+          <footer className="border-t border-[#252525] bg-[#080808] py-10 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <IKMonogram size={28} />
+                <span className="font-bold text-sm tracking-tight text-white">
+                  IKHTIYAR — THE WEB DEVELOPER
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs text-[#A1A1AA]">
+                <a
+                  href={`mailto:${PORTFOLIO_CONFIG.contactEmail}`}
+                  className="font-mono hover:text-[#E63946] transition"
+                >
+                  {PORTFOLIO_CONFIG.contactEmail}
+                </a>
+                <span>•</span>
+                <a
+                  href={PORTFOLIO_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono hover:text-emerald-400 transition"
+                >
+                  WhatsApp: {PORTFOLIO_CONFIG.whatsappDisplay}
+                </a>
+                <span>•</span>
+                <span>© {new Date().getFullYear()} Ikhtiyar.</span>
+              </div>
+            </div>
+          </footer>
+
+          {/* =====================================================================
+              MODAL 1: PROJECT DETAILS & ARCHITECTURAL BREAKDOWN
+          ===================================================================== */}
+          {detailProject && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+              <div className="bg-[#111111] border border-[#252525] rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5 relative max-h-[90vh] overflow-y-auto">
+                <button
+                  onClick={() => setDetailProject(null)}
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-[#161616] hover:bg-[#252525] text-white"
+                  aria-label="Close project details"
+                >
+                  <Icon name="close" className="w-5 h-5" />
+                </button>
+
+                <div>
+                  <span className="text-xs font-mono uppercase text-[#E63946]">
+                    Project {detailProject.number} • {detailProject.badge}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white mt-1">{detailProject.name}</h3>
+                  <p className="text-sm text-[#A1A1AA] mt-2 leading-relaxed">{detailProject.architecture.overview}</p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-mono uppercase tracking-wider text-white mb-2.5">Key Implemented Features</h4>
+                  <ul className="space-y-2 text-sm text-[#A1A1AA]">
+                    {detailProject.architecture.features.map((feat, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <Icon name="check" className="w-4 h-4 text-[#E63946] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="bg-[#080808] border border-[#252525] rounded-xl p-4 text-xs text-zinc-300">
+                  <strong className="text-white block mb-1">Production & Deployment Notes:</strong>
+                  {detailProject.architecture.deploymentNote}
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <button
+                    onClick={() => {
+                      const target = detailProject.demoKey;
+                      setDetailProject(null);
+                      launchDemo(target);
+                    }}
+                    className="flex-1 bg-[#E63946] hover:bg-[#D62839] text-white font-semibold py-3 px-5 rounded-xl transition"
+                  >
+                    Launch Interactive Live Demo
+                  </button>
+                  <button
+                    onClick={() => {
+                      const proj = detailProject;
+                      setDetailProject(null);
+                      setSourceProject(proj);
+                    }}
+                    className="bg-[#161616] hover:bg-[#252525] border border-[#252525] text-white font-semibold py-3 px-5 rounded-xl transition"
+                  >
+                    Inspect Source Structure
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* =====================================================================
+              MODAL 2: SOURCE CODE & REPOSITORY SETUP INSPECTOR
+          ===================================================================== */}
+          {sourceProject && (
+            <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+              <div className="bg-[#111111] border border-[#252525] rounded-2xl max-w-2xl w-full p-6 sm:p-8 space-y-5 relative max-h-[90vh] overflow-y-auto">
+                <button
+                  onClick={() => setSourceProject(null)}
+                  className="absolute top-4 right-4 p-2 rounded-lg bg-[#161616] hover:bg-[#252525] text-white"
+                  aria-label="Close source code modal"
+                >
+                  <Icon name="close" className="w-5 h-5" />
+                </button>
+
+                <div>
+                  <span className="text-xs font-mono uppercase text-[#E63946]">
+                    Repository & Deployment Guide • Project {sourceProject.number}
+                  </span>
+                  <h3 className="text-2xl font-extrabold text-white mt-1">{sourceProject.name}</h3>
+                </div>
+
+                <div className="bg-amber-500/10 border border-amber-500/25 rounded-xl p-3.5 text-xs text-amber-200">
+                  <strong>External Repository Link Not Configured:</strong> No external GitHub URL is linked yet. All application logic is live and runnable directly inside this portfolio via the <strong>Live Demo</strong> button.
+                </div>
+
+                <div>
+                  <div className="text-xs font-mono uppercase text-[#A1A1AA] mb-2">Recommended Repository Structure</div>
+                  <pre className="bg-[#080808] border border-[#252525] rounded-xl p-4 font-mono text-xs text-zinc-300 overflow-x-auto">
+                    {sourceProject.architecture.structure}
+                  </pre>
+                </div>
+
+                <div>
+                  <div className="text-xs font-mono uppercase text-[#A1A1AA] mb-2">Independent Setup & Deployment Steps</div>
+                  <pre className="bg-[#080808] border border-[#252525] rounded-xl p-4 font-mono text-xs text-zinc-300 overflow-x-auto">
+{`# 1. Initialize repository & install dependencies
+git init
+npm install
+
+# 2. Configure environment variables (.env.example -> .env)
+cp .env.example .env
+
+# 3. Run local development server
+npm run dev
+
+# 4. Build for production (Vercel / Netlify)
+npm run build`}
+                  </pre>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
